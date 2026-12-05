@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f1d1d">
-<meta name="description" content="OffPlay: seis jogos clássicos que funcionam sem internet.">
+<meta name="description" content="OffPlay: treze jogos que funcionam sem internet.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -72,22 +72,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
 .ov .pb{border-color:var(--k);color:var(--k)}
 .msg{font:700 15px/1.3 var(--mono);color:var(--be);min-height:20px;text-align:center}
 /* teclas */
-#pwrap{width:min(94vw,440px);height:max(380px,calc(100dvh - 250px));border-radius:16px;overflow:hidden;border:2px solid var(--be);touch-action:none}
+#pwrap{width:min(94vw,440px);height:max(360px,calc(100dvh - 300px));border-radius:16px;overflow:hidden;border:2px solid var(--be);touch-action:none}
 #pcv{display:block;width:100%;height:100%;touch-action:none}
 #phud{font:700 40px/1 var(--mono);color:var(--be)}
 /* xadrez */
-.cb{--z:min(94vw,calc(100dvh - 260px),560px);width:var(--z);height:var(--z);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:2px solid var(--be);border-radius:10px;overflow:hidden;min-height:280px;min-width:280px}
-.sq{border:0;padding:0;display:grid;place-items:center;position:relative;cursor:pointer;background:var(--be);font-size:calc(var(--z)/10.5);line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif}
-.sq.d{background:var(--sl)}
-.sq.lm{box-shadow:inset 0 0 0 100px rgba(242,236,31,.38)}
-.sq.sel{box-shadow:inset 0 0 0 100px rgba(243,112,30,.7)}
-.sq.chk{box-shadow:inset 0 0 0 100px rgba(255,77,94,.75)}
-.sq .pw{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
-.sq .pk{color:var(--k);text-shadow:0 0 1px #e8d8c9}
-.sq.t::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(31,29,29,.45)}
-.sq.t.cap::after{width:86%;height:86%;background:transparent;border:4px solid rgba(243,112,30,.9)}
-.sq .lb{position:absolute;font:700 10px/1 var(--mono);left:3px;bottom:2px;color:var(--k);opacity:.6}
-.sq.d .lb{color:var(--be)}
+#s-xadrez{background:#16161b repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+#s-xadrez .top{background:#16161b}
+.cbw{perspective:1000px;padding:6px 0 10px}
+.cb{--z:min(94vw,calc(100dvh - 300px),560px);width:var(--z);height:var(--z);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:3px;min-height:280px;min-width:280px;box-shadow:0 0 0 7px #0c0c0f,0 0 0 9px #efe6d2,0 22px 40px rgba(0,0,0,.6);transition:transform .45s;transform-style:preserve-3d}
+.cb.p3{transform:rotateX(34deg) scale(.95);transform-origin:50% 55%}
+.sq{border:0;padding:0;display:grid;place-items:center;position:relative;cursor:pointer;background:repeating-linear-gradient(0deg,rgba(60,40,20,.09) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(60,40,20,.05) 0 1px,transparent 1px 4px) #efe6d2;transform-style:preserve-3d}
+.sq.d{background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px) #141416}
+.pb[hidden]{display:none}
+.sq svg{width:88%;height:88%;shape-rendering:crispEdges;filter:drop-shadow(calc(var(--z)/110) calc(var(--z)/110) 0 rgba(110,110,125,.55));transition:transform .45s;transform-origin:50% 92%;pointer-events:none}
+.cb.p3 .sq svg{transform:rotateX(-34deg) translateY(-6%) scale(1.12)}
+.sq.lm{box-shadow:inset 0 0 0 100px rgba(90,130,255,.3)}
+.sq.sel{box-shadow:inset 0 0 0 100px rgba(247,201,51,.6)}
+.sq.chk{box-shadow:inset 0 0 0 100px rgba(255,77,94,.72)}
+.sq.t::after{content:"";position:absolute;width:24%;height:24%;background:rgba(90,130,255,.85)}
+.sq.t.cap::after{width:84%;height:84%;background:transparent;border:calc(var(--z)/160 + 2px) dashed rgba(247,201,51,.95)}
+.sq .lb{position:absolute;font:700 10px/1 var(--mono);left:3px;bottom:2px;color:#141416;opacity:.55}
+.sq.d .lb{color:#efe6d2}
 /* deslize */
 .nb{--z:min(92vw,calc(100dvh - 280px),480px);width:var(--z);height:var(--z);min-width:260px;min-height:260px;position:relative;background:var(--bg2);border:2px solid var(--sl);border-radius:16px;padding:4px;touch-action:manipulation}
 .nb .in{position:relative;width:100%;height:100%}
@@ -118,6 +123,121 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
 .pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;width:min(94vw,520px)}
 .pad button{min-height:48px;border-radius:12px;border:0;background:var(--be);color:var(--k);font:700 22px/1 var(--mono);cursor:pointer}
 .pad button.dn{opacity:.25}
+.bk{max-width:1240px;margin:0 auto 24px;width:calc(100% - 2*max(5vw,16px));border:1.5px solid var(--be);border-radius:22px;padding:18px;display:grid;gap:10px}
+.bk h3{font:700 24px/1.1 var(--disp);margin:0;letter-spacing:-.02em}
+.bk p{margin:0;color:var(--mut);font-size:15px;max-width:70ch}
+.bk .row{justify-content:flex-start}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(31,29,29,.88);display:none;place-items:center;padding:16px}
+.dlg.on{display:grid}
+.dlg .tag{background:var(--be);color:var(--k);border-radius:20px;padding:20px;width:min(100%,440px);box-shadow:6px 6px 0 var(--or);display:grid;gap:12px}
+.dlg h3{font:700 24px/1.1 var(--disp);margin:0}
+.dlg p{margin:0;font-size:15px}
+.dlg textarea{width:100%;min-height:120px;font:400 13px/1.4 var(--mono);border-radius:12px;border:1.5px solid var(--k);padding:10px;background:#fff;color:var(--k);resize:vertical}
+.dlg .pb{border-color:var(--k);color:var(--k)}.dlg .pb.f{color:var(--k)}
+.bkmsg{font:700 14px/1.3 var(--mono);color:var(--lime);min-height:18px}
+body.nozoom,body.nozoom *{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.nozoom #pwrap,body.nozoom #pcv{touch-action:none}
+/* cobrinha */
+#ccv{display:block;width:min(92vw,calc(100dvh - 330px),480px);aspect-ratio:1;min-width:260px;border-radius:14px;border:2px solid var(--sl);touch-action:none;background:var(--bg2)}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:6px}
+.dpad button{border-radius:14px;border:1.5px solid var(--be);background:var(--bg2);color:var(--be);font:700 22px/1 var(--mono);cursor:pointer;touch-action:manipulation}
+.dpad button:active{background:var(--be);color:var(--k)}
+/* paciencia */
+.sol{--cw:calc((min(96vw,620px) - 36px)/7);width:min(96vw,620px);display:grid;gap:10px;user-select:none;-webkit-user-select:none}
+.srow,.trow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pile{position:relative;height:calc(var(--cw)*1.4);border-radius:8px;border:1.5px dashed #4a4545}
+.trow .pile{height:auto;min-height:calc(var(--cw)*1.4);border:0}
+.trow .pile::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--cw)*1.4);border-radius:8px;border:1.5px dashed #4a4545}
+.pile.fd::after{content:attr(data-s);position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--cw)*.5);color:#4a4545}
+.cd{position:absolute;left:0;width:100%;height:calc(var(--cw)*1.4);border-radius:8px;background:#f5efe4;color:var(--k);border:1px solid #bfb3a3;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden;transition:top .12s}
+.cd.r{color:#d7362b}
+.cd .cr{position:absolute;left:4px;top:3px;font:700 calc(var(--cw)*.3)/.95 var(--disp);text-align:center}
+.cd .cs{position:absolute;right:4px;bottom:2px;font-size:calc(var(--cw)*.5);line-height:1}
+.cd.bk{background:var(--sl) repeating-linear-gradient(45deg,rgba(232,216,201,.18) 0 3px,transparent 3px 7px);border-color:#2f3d52;cursor:default}
+.cd.bk *{display:none}
+.cd.hi{outline:3px solid var(--lime);outline-offset:-1px}
+.cd.no{animation:no .25s}
+@keyframes no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* palpite */
+.wg{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(86vw,calc((100dvh - 360px)*.83),340px);min-width:240px}
+.wr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.wt{aspect-ratio:1;border-radius:10px;border:2px solid var(--bg3);display:grid;place-items:center;font:700 clamp(22px,7vw,32px)/1 var(--disp);text-transform:uppercase;color:var(--be)}
+.wt.f{border-color:var(--mut)}
+.wt.c2{background:var(--lime);border-color:var(--lime);color:var(--k)}
+.wt.c1{background:var(--or);border-color:var(--or);color:var(--k)}
+.wt.c0{background:var(--bg3);border-color:var(--bg3);color:var(--mut)}
+.wt.cur{border-color:var(--be)}
+.wr.no{animation:no .3s}
+.kb{display:grid;gap:6px;width:min(98vw,520px)}
+.kr{display:flex;gap:5px;justify-content:center}
+.kr button{flex:1;min-width:0;min-height:52px;border-radius:10px;border:0;background:var(--be);color:var(--k);font:700 17px/1 var(--mono);text-transform:uppercase;cursor:pointer;touch-action:manipulation;padding:0}
+.kr button.w{flex:1.6;font-size:12px}
+.kr button.c2{background:var(--lime)}.kr button.c1{background:var(--or)}.kr button.c0{background:#4a4545;color:var(--mut)}
+/* velha e ligue 4 */
+.vb{--z:min(86vw,calc(100dvh - 330px),420px);width:var(--z);height:var(--z);min-width:240px;min-height:240px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px}
+.vc{border:0;border-radius:18px;background:var(--bg2);cursor:pointer;display:grid;place-items:center;padding:16%}
+.vc svg{width:100%;height:100%}
+.vc.w{background:var(--yel)}
+.vc.pop svg{animation:pop .18s ease-out}
+.lb4{--z:min(94vw,calc((100dvh - 300px)*1.17),560px);width:var(--z);aspect-ratio:7/6;min-width:270px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);gap:5px;padding:8px;background:var(--sl);border-radius:18px;overflow:hidden}
+.l4{border:0;padding:0;border-radius:50%;background:var(--bg);cursor:pointer;position:relative;box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
+.l4 i{position:absolute;inset:6%;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.l4 i.a{background:var(--or)}.l4 i.b{background:var(--blu)}
+.l4 i.drop{animation:drop .32s cubic-bezier(.5,0,.75,0) both}
+@keyframes drop{from{transform:translateY(calc(var(--r)*-118% - 118%))}}
+.l4.w i{box-shadow:0 0 0 4px var(--yel),inset 0 -4px 0 rgba(0,0,0,.22)}
+.score3{display:flex;gap:8px}
+/* pizzaria */
+.pz{width:min(96vw,560px);display:grid;gap:10px}
+.tk{background:#f5efe4;color:var(--k);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;box-shadow:5px 5px 0 var(--or)}
+.tk svg{width:58px;height:58px}
+.tk b{font:700 13px/1 var(--mono);display:block;margin-bottom:4px;opacity:.7}
+.tk p{margin:0;font:700 18px/1.3 var(--disp)}
+.pzs{position:relative;width:100%;aspect-ratio:1.25;background:#3a2f2a repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 26px);border-radius:16px;overflow:hidden;touch-action:manipulation}
+.pzs>svg{position:absolute;left:50%;top:50%;width:76%;transform:translate(-50%,-50%);cursor:crosshair}
+#zpz{touch-action:none}
+.oven{position:absolute;inset:0;background:rgba(20,16,14,.9);display:none;place-items:center;text-align:center;color:var(--be);padding:16px}
+.oven.on{display:grid}
+.bar{width:min(80vw,380px);height:30px;border-radius:999px;background:linear-gradient(90deg,#f6d9a0 0 45%,var(--lime) 45% 68%,#8a3b1e 68% 100%);position:relative;margin:14px auto;border:2px solid var(--be)}
+.bar i{position:absolute;top:-6px;bottom:-6px;width:6px;border-radius:3px;background:#fff;left:0;box-shadow:0 0 0 2px var(--k)}
+.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bins button{min-height:58px;border-radius:12px;border:1.5px solid var(--be);background:var(--bg2);color:var(--be);font:700 12px/1.1 var(--mono);cursor:pointer;display:grid;justify-items:center;gap:2px;padding:4px 2px}
+.bins button svg{width:26px;height:26px}
+.bins button.on{background:var(--be);color:var(--k)}
+.bins button.ok{background:var(--lime);border-color:var(--lime);color:var(--k)}
+.bins button[disabled]{opacity:.35}
+.zq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-height:50px}
+.zc{display:flex;gap:6px;align-items:center;border:1.5px solid var(--sl);background:var(--bg2);border-radius:12px;padding:5px 6px;color:var(--be);cursor:pointer;text-align:left;font:inherit;min-height:48px}
+.zc.on{border-color:var(--be);background:var(--bg3)}
+.zc svg{width:30px;height:30px;flex:none}
+.zc span{flex:1;display:grid;gap:5px;min-width:0}
+.zc b{font:700 12px/1.1 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zc i{display:block;height:6px;border-radius:3px;transition:width .25s linear}
+.zc.wait{border-style:dashed;color:var(--mut);font:400 11px/1.2 var(--mono);cursor:default;justify-content:center;text-align:center}
+.zl{display:grid;gap:8px;max-height:55dvh;overflow:auto}
+.zi{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.15);padding-bottom:8px}
+.zi span{display:block;font-size:13px;opacity:.8}
+.zi.off{opacity:.45}
+.zi .pb{flex:none;min-height:40px;padding:0 12px}
+/* truco */
+.tw{width:min(96vw,640px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tm{--c:var(--lime);background:var(--c);color:var(--k);border-radius:22px;padding:12px;display:grid;gap:8px;position:relative}
+.tm.b{--c:var(--pink)}
+.tm.lead{box-shadow:0 0 0 3px var(--be)}
+.tm input{font:700 18px/1.1 var(--disp);background:transparent;border:0;border-bottom:1.5px dashed var(--k);color:var(--k);width:100%;padding:6px 0;min-height:40px}
+.tm input:focus{outline:none;border-bottom-style:solid}
+.tm .pt{font:700 clamp(64px,22vw,112px)/.9 var(--mono);letter-spacing:-.06em;text-align:center}
+.tm .ms{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.tm .ms i{height:9px;border-radius:3px;border:1.5px solid var(--k)}
+.tm .ms i.on{background:var(--k)}
+.tm .wn{font:400 13px/1 var(--mono);display:flex;justify-content:space-between}
+.tm .bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tm .bt button{min-height:54px;border-radius:14px;border:1.5px solid var(--k);background:transparent;color:var(--k);font:700 15px/1.1 var(--mono);cursor:pointer;display:grid;place-items:center;padding:4px}
+.tm .bt button b{font-size:20px;display:block}
+.tm .bt button.big{grid-column:1/-1;background:var(--k);color:var(--c)}
+.tm .bt button:active{transform:scale(.96)}
+.al{width:min(96vw,640px);border-radius:16px;padding:12px 14px;background:var(--yel);color:var(--k);font:400 15px/1.4 var(--disp);display:none}
+.al.on{display:block}.al b{font-weight:700}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.smile{display:none}.top h2{font-size:18px}.pb{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -128,21 +248,30 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
   <div class="hero">
     <div>
       <h1>OFF<span>PLAY</span></h1>
-      <div class="pills"><span class="pill o">6 jogos</span><span class="pill">sem anúncios</span><span class="pill">recordes salvos</span></div>
+      <div class="pills"><span class="pill o">13 jogos</span><span class="pill">sem anúncios</span><span class="pill">recordes salvos</span></div>
     </div>
     <svg class="smile" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#e8d8c9" stroke-width="4"/><rect x="36" y="24" width="8" height="22" rx="4" fill="#e8d8c9"/><rect x="56" y="24" width="8" height="22" rx="4" fill="#e8d8c9"/><path d="M30 60q20 22 40 0" fill="none" stroke="#e8d8c9" stroke-width="4" stroke-linecap="round"/></svg>
   </div>
   <div class="grid" id="carts"></div>
+  <section class="bk" aria-labelledby="bkt">
+    <h3 id="bkt">Backup dos recordes</h3>
+    <p>Salve um arquivo com seus recordes e partidas em andamento. No iPhone, escolha "Salvar em Arquivos" e depois o iCloud Drive. Para voltar, use "Restaurar" e escolha o arquivo.</p>
+    <div class="row"><button class="pb f" id="bkout">Salvar backup</button><button class="pb" id="bkin">Restaurar backup</button><button class="pb" id="bkcopy">Copiar código</button><button class="pb" id="bkpaste">Colar código</button></div>
+    <div class="bkmsg" id="bkmsg" role="status"></div>
+    <input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden>
+  </section>
+  <div class="dlg" id="bkdlg" role="dialog" aria-modal="true"><div class="tag"><h3 id="bkdt"></h3><p id="bkdp"></p><textarea id="bkta" hidden placeholder="Cole aqui o código do backup"></textarea><div class="row" style="justify-content:flex-end"><button class="pb" id="bkno">Cancelar</button><button class="pb f" id="bkyes">Continuar</button></div></div></div>
   <p class="note">Funciona sem internet depois da primeira visita. Para instalar, use "Adicionar à tela inicial" no menu do navegador. Os recordes e as partidas em andamento ficam guardados só neste aparelho.</p>
 </section>
 
 <section class="scr" id="s-teclas">
   <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Teclas Pretas</h2><button class="pb snd">Som</button></div>
   <div class="gb">
-    <div class="seg" id="pmode"><button data-m="cls" class="on">Clássico · 50</button><button data-m="arc">Arcade</button></div>
+    <div class="row"><div class="seg" id="pmode"><button data-m="cls" class="on">Clássico · 50</button><button data-m="arc">Arcade</button></div><div class="seg" id="pcols" aria-label="Colunas"><button data-n="4" class="on">4 teclas</button><button data-n="5">5 teclas</button><button data-n="6">6 teclas</button></div></div>
     <div class="row"><div id="phud">0.00s</div></div>
     <div class="wrap" id="pwrap"><canvas id="pcv"></canvas><div class="ov" id="pov"></div></div>
     <div class="msg" id="pbest"></div>
+    <button class="pb" id="pzoom">Bloquear zoom: sim</button>
   </div>
 </section>
 
@@ -151,8 +280,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
   <div class="gb">
     <div class="seg" id="xmode"><button data-m="1">Fácil</button><button data-m="2" class="on">Médio</button><button data-m="3">Difícil</button><button data-m="0">2 jogadores</button></div>
     <div class="msg" id="xmsg"></div>
-    <div class="wrap"><div class="cb" id="xbd"></div></div>
-    <div class="row"><button class="pb f" id="xnew">Novo jogo</button><button class="pb" id="xundo">Desfazer</button></div>
+    <div class="wrap cbw"><div class="cb" id="xbd"></div></div>
+    <div class="row"><button class="pb f" id="xnew">Novo jogo</button><button class="pb" id="xundo">Desfazer</button><button class="pb" id="x3d">Perspectiva: não</button></div>
   </div>
 </section>
 
@@ -198,6 +327,93 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
   </div>
 </section>
 
+<section class="scr" id="s-cobrinha">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Cobrinha</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="seg" id="cspd"><button data-s="0">Lenta</button><button data-s="1" class="on">Normal</button><button data-s="2">Rápida</button></div>
+    <div class="stats"><div class="st"><b id="csc">0</b><span>pontos</span></div><div class="st"><b id="cbs">0</b><span>recorde</span></div></div>
+    <div class="wrap"><canvas id="ccv" width="480" height="480"></canvas><div class="ov" id="cov" style="border-radius:14px"></div></div>
+    <div class="dpad" id="cpad"><span></span><button data-d="u" aria-label="Cima">↑</button><span></span><button data-d="l" aria-label="Esquerda">←</button><button data-d="d" aria-label="Baixo">↓</button><button data-d="r" aria-label="Direita">→</button></div>
+    <div class="msg" style="color:var(--mut);font-weight:400;font-size:13px">Deslize no campo, use as setas ou os botões.</div>
+  </div>
+</section>
+
+<section class="scr" id="s-paciencia">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Paciência</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="row"><div class="seg" id="kdraw"><button data-n="1" class="on">Virar 1</button><button data-n="3">Virar 3</button></div></div>
+    <div class="stats"><div class="st"><b id="kmv">0</b><span>jogadas</span></div><div class="st"><b id="ktm">0:00</b><span>tempo</span></div><div class="st"><b id="kbs">–</b><span>recorde</span></div></div>
+    <div class="wrap sol" id="sol">
+      <div class="srow"><div class="pile" id="kst"></div><div class="pile" id="kws" style="border:0"></div><div></div><div class="pile fd" data-f="0" data-s="♠&#xFE0E;"></div><div class="pile fd" data-f="1" data-s="♥&#xFE0E;"></div><div class="pile fd" data-f="2" data-s="♦&#xFE0E;"></div><div class="pile fd" data-f="3" data-s="♣&#xFE0E;"></div></div>
+      <div class="trow" id="ktab"></div>
+      <div class="ov" id="kov"></div>
+    </div>
+    <div class="row"><button class="pb" id="kundo">Desfazer</button><button class="pb" id="kauto" hidden>Completar</button><button class="pb f" id="knew">Novo jogo</button></div>
+    <div class="msg" style="color:var(--mut);font-weight:400;font-size:13px">Toque numa carta e ela vai sozinha para o melhor lugar.</div>
+  </div>
+</section>
+
+<section class="scr" id="s-palpite">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Palpite</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="msg" id="wmsg">Descubra a palavra de 5 letras em 6 tentativas.</div>
+    <div class="wrap"><div class="wg" id="wg"></div><div class="ov" id="wov"></div></div>
+    <div class="kb" id="wkb"></div>
+    <div class="row"><button class="pb f" id="wnew">Nova palavra</button></div>
+    <div class="msg" id="wst" style="color:var(--mut);font-weight:400;font-size:13px"></div>
+  </div>
+</section>
+
+<section class="scr" id="s-velha">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Jogo da Velha</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="seg" id="vmode"><button data-m="f">Fácil</button><button data-m="i" class="on">Impossível</button><button data-m="2">2 jogadores</button></div>
+    <div class="stats"><div class="st"><b id="vsx">0</b><span id="vlx">você (X)</span></div><div class="st"><b id="vse">0</b><span>empates</span></div><div class="st"><b id="vso">0</b><span id="vlo">celular (O)</span></div></div>
+    <div class="msg" id="vmsg"></div>
+    <div class="vb" id="vbd"></div>
+    <div class="row"><button class="pb f" id="vnew">Nova rodada</button><button class="pb" id="vzero">Zerar placar</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-ligue4">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Ligue 4</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="seg" id="lmode"><button data-m="2">Fácil</button><button data-m="4" class="on">Médio</button><button data-m="6">Difícil</button><button data-m="0">2 jogadores</button></div>
+    <div class="stats"><div class="st"><b id="lsa">0</b><span id="lla">você</span></div><div class="st"><b id="lsb">0</b><span id="llb">celular</span></div></div>
+    <div class="msg" id="lmsg"></div>
+    <div class="wrap"><div class="lb4" id="lbd"></div><div class="ov" id="lov" style="border-radius:18px"></div></div>
+    <div class="row"><button class="pb" id="lundo">Desfazer</button><button class="pb f" id="lnew">Nova partida</button></div>
+  </div>
+</section>
+
+<section class="scr" id="s-pizzaria">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Pizzaria</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="pz wrap">
+      <div class="stats"><div class="st"><b id="zco">0</b><span>moedas</span></div><div class="st"><b id="zdia">1 · 0/10</b><span>dia · pedidos</span></div><div class="st"><b id="zst">–</b><span>média ★</span></div></div>
+      <div class="zq" id="zq"></div>
+      <div class="tk"><svg id="zface" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg><div><b id="zwho">Pedido</b><p id="zord"></p></div></div>
+      <div class="row"><button class="pb" id="zmenu">Cardápio</button><button class="pb" id="zshop">Loja</button></div>
+      <div class="pzs" id="zsc"><svg id="zpz" viewBox="-110 -110 220 220"></svg><div class="oven" id="zov"></div></div>
+      <div class="msg" id="zhint" style="font-weight:400;font-size:13px;color:var(--mut)"></div>
+      <div class="bins" id="zbins"></div>
+      <div class="row" id="zact"></div>
+      <div class="ov" id="zend" style="border-radius:16px"></div>
+    </div>
+  </div>
+  <div class="dlg" id="zmod" role="dialog" aria-modal="true"><div class="tag zm"></div></div>
+</section>
+
+<section class="scr" id="s-truco">
+  <div class="top"><a class="pb" href="#">‹ Jogos</a><h2>Truco Mineiro</h2><button class="pb snd">Som</button></div>
+  <div class="gb">
+    <div class="al" id="tal" role="status"></div>
+    <div class="wrap tw" id="tw"><div class="ov" id="tov" style="border-radius:22px"></div></div>
+    <div class="row"><button class="pb" id="tundo">Desfazer</button><button class="pb f" id="tnew">Nova partida</button><button class="pb" id="tzero">Zerar placar</button><button class="pb" id="twake">Tela acesa: não</button></div>
+    <div class="msg" style="color:var(--mut);font-weight:400;font-size:13px">Partida até 12. Mão vale 2, truco 4, seis 6, nove 10, doze 12. Se correrem, toque no valor anterior ao último pedido.</div>
+  </div>
+</section>
+
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -214,6 +430,8 @@ const setSeg=(el,attr,v)=>el.querySelectorAll('button').forEach(x=>x.classList.t
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const G={};let cur='';
 
+/* Lista de palavras de 5 letras derivada de github.com/pythonprobr/palavras (dicionário pt_BR do LibreOffice), licença Mozilla Public License 2.0: https://mozilla.org/MPL/2.0/ */
+const WORDS_DIC="ababé abaci abacá abacé abade abadá abadô abafo abaiô abajá abalô abama abana abaré abaso abati abatu abavi abdal abdar abecê abedo abedê abela abesi abete abeto abexi abicô abigi abilo abios abisa abius abião ableu abnue abohm aboma aboço abreu abril abrir abube abudo abuiz abulo abuna abuta abuxó acaio acaiá acaju acalo acana acane acapu acari acaru acará acaso acauã acaxa acaçá acaém acefe aceso aceto achar achém acibe acica acima acioa aciso aclio acmão acole acoli acolá aconá acral acres acrol acréu actel actol acuar acumã acumé acuna acuos acuré acusa acuta acuti acuém adaba adaca adage adail adali adaís adebá adege adele adelo adema adeno adeso adeus adiar adibe adibo adioé adive adixá adião adjer adogã adolo adova adoxo adqui adsir aduar advir adíon afear afefé afeto afial afiar afido aflar afofô afora afose afoxé afufo afurá agabe agacé agadá agala agama agame agami agaré agati agave agavo ageia agema agiar agina agmar agnal agoge agomã agora agori agrar agraz agreu agror agrão agrém aguar aguaí aguda agudo aguem agues aguiã aguti aiacá aiaia aiala aiapá aiapé aidje aidro aigue aimol ainda ainho ainsa aiocá aiola aioro aipim aipos airar aires airuã airão aitão aiuba aiucá aival aivão aizoa ajabó ajacu ajaez ajaja ajame ajana ajaua ajipa ajobó ajole ajuga ajupe ajupá alabê alado alafé alaim alali alano alapi alaso alaur alavó albis albor albur albói alcar alcaz aldel aldol alear alefe aleia alejá aleli alelo alemã alena alepo aleto alevá alfar alfil alfim alfir alfol alfoz alfre alfur algal algar algas algaz alger algia algol algor algoz algum algur alhal alhar alhas alheo alhos aliar aliba alilo alipo aliás aljuz almas almez almuz alodê alofe alono alose aloés alpes alpão alsol altar altas alter altim altor altos aluar aluco alufá aluio aluir alujá aluna aluno alvar alves alvor alvão alção amaca amaci amada amado amadu amalá amalé amame amamu amapá amaro ambel ambil ambir ambom amboá ambre ambuá ambuí ambão amear ameba ameia ameju amelo ameno amete ameça amial amido amigo amilo amino amito amora amoré amovo amplo amuar amuca amuos amura amuré amuso amuxã anabó anaco anacá anacé anafa anafe anaiá anajá aname anamo anano ananá anati anauê anavi anceu ancil ancol andar andes andim andor andás anear anedo aneia anejo anema anesa anete aneto anexa aneza angas angaá angaú angel anglo angor angra angul aniba anima animi anion aniso anite anixi anixo anião anjos anjão anodo anona anori anoso ansar antal antar antas antro antão anual anuaí anuir anuiá anujá anuns anuri anuro anzol anões aonde aoqui aorta aoíta apaga apamá apana apapá apara aparo apart apear apecu apeia apejá apelo aperu apiaá apiol apito apitã apocã apodo apofe apoia apolo apota apreá aptar apuim apuié apupo apuro aqueu aquém arabu arabá araci aracu arado araiá araió araiú aralo arame aramã aranã arapu arara arari aratu aratá araué aravo araxá araza araçá arbim arcar arcas arcaz arceu archa arcos arder ardil ardor ardra areal arear areca aredê areia arelo arena areno areol arerê aretu areão arfar arfil arfir arfur argal argas argau argel argol argon argue argão argém ariar aribé aricu aricá aricó arife arigó arilo arimo arimã ariná ariri arite ariti arito aritu aritá arjoz arjão armar armim armio armum armur armão arméu arnal arnaz arnês arolo aroto arpar arpão arpéu arqui arral arrió arroz arrás artes artro aruaí aruaú arubé aruca aruga arujo arumá arupa aruru arurá aruto aruás arval arxar arzel arção asana asase ascal ascra aseia aselo aseno asilo asnal asnar asnil aspar aspas aspre assar assas assaz assim assis assoa assuã astil astim astre astro asura atabi atacã atagã atalá atamã atana atapu atarê atear ateco ateia atela atido atins ativo atiçu atlas atobá atofã atotô atril atriz atroo atroz atrás atual atuar atubo atuir atuns aturé atuso auaiú auati auaçu auaís audaz audio aueti aueto aueté aufué augar augir augiu auiba auina auiti auleu aulir aural aurar aurir ausco ausio ausão autor auuva auxia avacá avano avant avaro avará avaré avati aveal aveia avelã avena aveus aveão aviar avios aviso avito avium avião avoão awuna axexê axial axila axino axoxô azabe azado azaia azapa azavá azeda azedo azegi azeri azevá aziar azibó azida azina azoma azono azoto azubo azuis azuru açacu açalá açaís açobá açoca açubá açude açumi açuns ações aéreo aêneo aívas aônio aúste baali babal babar babas babau babel baber babiá bable bablá babua babul babuí babão bacaa bacal bacar bachi bacia bacio bacon bacta bacus bacão bacês badal badil badio badua badém baeco baelé baenã baeta bafar bafio bafum bagar bagas bagem bagos bagre bague baguá bahia baiar baiaú baibe baile baios baire bairi bairu baite baixa baixo baião bajar bajia balar balas balau balbo balde baleã balim balio balir balsa balso balta balto balão balça balço bamba bambo bambu bambê banal banar banco banda bando bango bangu banho banir banjo bansá banti banto bantu bantá banté banzé banás bançá baobá bapte baque baraú barba barbi barbo barca barco barga bargu baria baril barim barma baroa barra barro barré barsi barsó barás barão barém barés basal basar basco basim basso bassê basua batel bater batim batiá batmo batom batos batão bauma baumé bauru baxim bazar baúle baúna beabá beach beato beber bebra bebum bebês beche bedel bedro bedum beduí bedão bedém begbê begue begum beija beiji beijo beiju beira beiru beisa beiço bejel belas belau belaz belfo belga belgo belho beliz belos belro belão belém bembe bemol benco bencu benda bendi bendé bendó benge benhã benim benta bento bença beola beque berbe berda bergo berma berne berno berol beroé berro berta berço beréu bespe bessi besso besta betal betar betle betol betom betre betsi betum betão betói bezar bezau bezoo beéns biaba biaco biami biana biari biaro biata bibiá bibió biblá bibra bibói bical bicar bicha bicho bicos bicão bidum bidão biela biene bieno bifar bifre bigle bigue bijou bijuí bilar bilha bilhó bilmó bilro bilva bimar bimba bimão binar binde binha biniú bioba bioco bioma biose biota bipar bique birba birgo birmã birro birus birço bisar bisbi bisel bisga bisma bispo bisso bisão bitar bitre biurá bizer blasé bleno bleso blitz bloco bluco blues blufo blusa boaba boais boana boane boari boaço bobal bobar bobas bobaí bobos bobão bobés bocal bocar bocas bocel boche bocim bocoa bocué bocão bodar bodes bodum boeio boeta bofar bofas bofes bogar bogas bogue bogum boiar boias boibi boiga boiil boimé boina boiru boita boite boião boiçu bojar bojuí bojão bolar bolas bolbo bolco boldo boles bolgo bolha bolhó bolim bolor bolos bolsa bolão boléu bomba bombo bonde bondi bonge bongó bonho bonjo bonze bonzo bonés boope boorá boral borba borda bordo borga borla borne borno boroa borra borás boráx bosca bossa bosta bosão botal botar botas botim botió botos botão bouba bouda bouga bouri boxar bozum boêlo braba brabo braco braga brajá brala brama brasa brava bravo break breal brear breba breca bredo brefo brega brejo brema brete breus breve brezo brial briba brica brico briga briol brios brisa brita brive briza broca broda bromo bruaá bruco brugo brumo bruno bruta bruto bruxa bruxo bruéu bríea bríon buada buama buano buara buase buava buaçu bubal bubão bucal bucha bucho buchu bucil bucim bucle bucre bucué bucuí budin buena bueno buete bufar bufas bufir bufos bufra bufão bugio bugle bugre bujão bular bulbo buldo bules bulio bulir bumba bunce bunda buque burca burdo burel burgo buril buris burnu burnó burra burro bursa burum burué burão burço busca busil busso busto butar butau butil butim butir butiá butre butua buuno buvar buxal buxos buzos buíge buílo bácis bádur báfer báfia bágoa bália bário básio básis bátis bâmbi bâmia bânia bânua bébia bécua bégua bélio bélis bélua bélus béris bérix bétel bétis bênia bícia bíduo bígua bília bílis bíter bítio bítis bívio bócio bófia bóson bôers bônus búfri búteo bútio búzio caaba caacó caaeé caaia caama caami caapi caaxi caaçu cabal cabas cabaz cabaú caber cabiú cabos caboz cabra cabur cabuí cacas cacau cache cacho cachu cachá cacim caciz cacos cacre cacto cadai cadeá cadoz caduê caeté cafal cafiz cafre cafta cafua cafus cafuz cafés cagar cagom cagoã cagão caiar caias caicó caide caipa cairi cairo cairé caité caitó caiuá caiué caixa caixe caiçu caiçá cajus cajuá cajuí cajás calar calau calca caldo calfe calim calmã calom calor calos calpo calta calua calum calva calvo calão calço camal camas camaá camim camol campo campé camuá camão canal canas canaz cancã cande cando caner canez canga cangu canha canho canil canje canjo canoa canoé cansa canta canto canté canvi canvo canzo canzá caoba caobi caoco caori capar capas capaz capim capiá capom capra capro capso caput capuz capão caqui caral caras carbo cardo carel carga caria caril caris cariz carií carió carme carmo carne caros caroá caroé carri carro carrê carta caruá carva carvi carão caréu casal casar casas casbá casca casco casos caspa casta casti casto casão catar catas catau catim catre catuá catão caubi cauda cauim caule cauló caumã cauna caupi cauri cauré causa cauto cauxi cauás cavar cavas cavão caxim caxuá caxão caxés cazol caçar caçuá cação caíba caída caúba caúno ceará ceata cebar cebas cecal cecém ceder cedro cedém cegar cegas cegos ceias ceibo ceira ceita celga celha celso celta celte celto celão cenda cenho ceniz censo centi cento ceomo cerar ceras cerca cerce cerdo cerne cerol cerra cerro cervo cesta cesto cetal cetil cetim cetol cetro ceuci cevar cevão ceção chabu chabó chaco chada chaga chaiá chajá chale chalo chama chana chapa chape chari charo charu chata chato chaté chauá chave chavo chaém chebê checo chede chefa chefe chega cheia cheio chela chena chepe cheto chiar chibo chibé chica chico chicu chifu chila chile chili chilo chima chimu china chino chipo chira chiru chita chite chiuô chião choca choco chogó chole cholo chona choné chopa chope chopi chopp chora choro chota choti chove chuca chuco chulo chulé chuna chupa churi chuva chuxo chãos chões ciano ciato cibar ciber ciboa cibum ciclo cicro cidno cidra cidró ciena ciese cifar cifro cigas cigno cilas cileu cilha cimba cimbi cimbó cimno cimol cimue cinco cinta cinza cioba cioco ciona cioso cioto cipós cirba circo cirno cirpo cirro cirso cirto cirão cisar cisco cisel cisma cisne ciste cisão citar citeu citna citro civil civis cizel ciúme ciúro clade clado clape clara claro clava clear clena clero clide clima cline clino clipe clips clise clita clone clori cloro cloto clube cluso cluva coado coale coari coatá cobió cobol cobra cobre cobói cocal cocar cocas cocho cocoa cocos cocre cocta cocto cocão codal codrá codão coeso cofap cofió cofre coger coice coifa coiol coiro coisa coito coiós colar colas colau colco colim colir color colos colpo colvá colza combe combi combo comer comil comua comum comão conan conca conde cones conga congo conho conio conja conta conto copal copar copas copel copla copos copta copte copto coral corar corca corda cordo cores coreu corgo coria coril corja corla cormo corne corno coroa corpo corre corrá corró corso corta corte corti corvo corão corço cosco coser cosme cosmo cospe cossi cosso costa costo cotar cotas cotil cotim cotos cotra cotão couce couco couma coupé couro cousa couto couve couzo couça coval covas covil covoá covão coxal coxas coxia coxim coxos coxão cozer craca crack crada crapô crase crato crauá cravo cream credo crega creio creié creme crepe creta crete creto creve criar crico crila crime crina crino crise criso crivo croce croco croio cromo crono crota cruca crude crudo cruel cruga crume cruor crupe cruro cruto cruza cruzo ctena cuaca cuaco cuada cuaga cuaje cuale cualo cuane cuapa cuari cuaro cuará cuati cuatá cuaxi cubal cubar cubié cubiú cubla cubos cubre cubém cucal cucar cucas cuche cucho cucos cucri cudzu cueba cueca cuele cuena cuera cufar cugar cuias cuiba cuini cuipé cuitá cuité cuitó cuião cujos cujus culna culpa culto cumaí cumbo cumbu cumbá cumbé cumim cumpô cumãs cunau cunco cunha cunho cunto cupaí cupez cupim cupio cupom cupão curar curas curau curca curdo curie curii curió curre curro curry curso curta curto curua curul curva curvo curão cusco cuscu cusma cuspe cuspo cusso custo cutia cutim cutiú cutra cutão cuxiú cuíca cuíce cuíne cuíra cálix cápea cápua cárie cárus cávea cávia cândi cânon cãibo cébio cébus cécum céleo céreo cério céris césar césio cênio cênis cílio círio cível cóano cóbua cóbus cóchi códeo códex códio códon cófea cófia cógia cóleo cólia cólon cólua cópia cório córis cótio côdea cômea cômio cúbio cúcio cúdia cúfea cúfia cúleo cúlex cúmel cúmis cúneo cúnia cúria cúter cútis dabio dabom dabua dacar dacma dacoa dacpo dadas dados dafne dagãs daime dalai dalgo dalém damas dambe dampa danar dança danês daqui darei darma dassa datal datar datas dação deado debar decil dedal dedar dedos dedão deita delir delta dembe dembo demão dendo dendê dengo denso dente depor derme dermo derre desar desce desma desmo desse deste deter deteu detre deusa dever devir diabo diaco diafa diale diana diara diate diazo dicar dicaz dicha didis dieco dieno diese dieta difos digar digno dimal dimba dimeu dinar dinas dinca dindo dingo dinié diodo dioga diogo dioma diona diopa diore diose dioso diote diple diplo dipso dique dirca dirce direi dirrã dirém disco disga disna disso dissê disto disué ditar ditos ditua diuli diuti divão dizer dição diúla diúso diúta djapá djico djola dobar doble dobre dobro doces docto docém dodol dodói dogal dogma dogon dogre dogue dogãs dohrn doida doido doilo dolce dolim dolor domar dombe dombo domos donas donde dondo donez dongo donos donte dopar dorco dores dorir doriá dorme dormo dorna dorso dosar doses dotal dotar dotim doudo doula douló douro douto dozem dozão doçal doçar draga drago drama drive driça drupa druso dualó duana dublê ducal ducrá ducto duelo dueto dueça dugni dugão duina duipa dulia dumba dumbo dunam dunar dunas dundu dunfa dungô dunha dupla duplo duque dural durar duras duraz durex durez durgá durim durne durol duros durra durão dutró duvol duzil duzir duíta dzeta dácio dália dátil dâmar dândi débil délio dérbi dévio déxia dêmia dêmos díade dídea dídio dífia dínio díope dísel díxis dócil dólar dólio dólmã dório dônax dônia dúbio dúrio dútis dúzia eanto ebame ebami ebani ebiri ebola ebome ebomi ecapa ecato ecese ecfma ecler ecoar ecoto ectal ectol ecubo ecuru edace edema edens ederé edoma edono edule edulo eduto efebo efipo efuco efues efuns efuso egesa egeão egipã egito eguar eguci eiche eichó eimar eivar eivão eixar eixos eiçar elafá elami elano elate elche elear elebó eledá eledê elemi elepê eleto elias elime elimo elina eliri elite elixo elona elope elueu eluir eluro eléis emamo emapu embeu embiá embiú emboá embuu embuá embuí emebé emeio emexo emfim emins emoco emoto empar empis empós enalo enano enase enche enchu enchó endes endez endro endua enema enfim engar engos enibu enino enito enjoo enomo enone enora enque enter enteu entra entre então envés enxus enxuí enéus eones eoípo epata epeia epena epodo epuxa epóxi equeu erati erato erbia ereso ereto ergia ergol erica erino ermal ermar eroca erope eroso errar erres error erros eruca eruga eruir eruru erval ervar ervas escol eserê esfex esgar esmar espia espim espru esqui estar estau estio estol estou estro esvão etano etapa etemo eteno etera ethos etilo etino etite etito etnia etusa etutu etípe eubeu eumbo eurio evale evasé evigo evipa exame exato exido exina expor extra eária eólia eólio fabal fabro facas faces fachi facho facie facto facão fadar fadas fadim fadiá fados faece fagal fagar fagia faial faiar faias faido faire faite faixa faião fajau falar falaz falci falco falda falha falir faloa falsa falso falua faluz fanal fanar fanca fando faneu fanfa fanga fanho fanoa fante fantã fanão faqui farar faraz faraó farda farel fareu farfã faria farme farno farol farsa farta farte farum fasco faseo fasma fasor fatal fatia fator fatos fatão fauce fauno faval favar favas favor favão faxes fazer faúla feace feaco febeu febra febre fecal fecha fecho feder fedor fedra feias feila feios feira feita feito feixe feião felar feles felga feliz feléu femte femto fenal fenar fenim fenol fenos fento feofó feona feoso feral feras feraz fereu ferga ferir fermi feroz ferpa ferra ferro ferto ferve festa fetal fetim fetos fetus feudo fevra fezal fezes fiada fiapo fiaço fibra fibro ficar ficha fichu ficto ficão fidéu fieza figar figle figos filar filha filho filme filos filão fimbo fimia fimpi final finar finas finca finda findo fingo finos finês fiofó fiose fiote fioto firma firme fisal fisco fisio fisma fitar fitas fitol fitão fixar fixez fixos fiúsa fiúzo flaco flama flape flare flash flato flavo flebo flebê fleme flexo flieu floco flogo flome flora flosa floxo flozô fluir flume fluta fluxo flúor fobar fobia focal focar focas foceu focho focos focus foder fodiá foeta fofar fofas fofos fogal fogar foges fogos fogão foice foide foila foina foito folar foles folha folho folia folão fomes fonia fonjo fonte fonão foral forca forde fordo foria forma formi forno forra forro forte fosco fosga fosia fossa fosso fotos fotão fouce foula foupa foxim foção fraca fraco frade frago frama frapê frase frear frege freio freis freni freon fresa frete frevo frial frias friez frigo frila frimo frine frino frios frita frito friul frixo froco frota frozô fruir fruro fruta fruto fruxu fucal fucim fucus fueta fugar fugaz fugel fugir fugão fujir fujão fular fulas fulbe fulda fulha fulos fulvo fulão fumal fumar fumbo fumos fumão fumés funar funce funco fundo funel funge fungo funil funje funéu fuque fural furar furco furda furil furna furor furos furta furão fusar fusca fusco fusor fusos fuste fusto fusão futre futum fuzil fuzis fuzuê fuçar fácil fágea fájea fálum fálus fário fásia fátuo fávio fânio fânti féleo féria fêmea fêmeo fêmur fênix fêtão fíala fíber fíceo fícis fícus fídia fífia fíleo fíler fócio fólio fólis fóloe fórum fóton fóvea fônix fônon fúcea fúcia fúfio fúler fúlix fúmeo fúria fúsel fúsil fútil gabar gabro gabão gabéu gacho gadar gadão gaeta gafar gafém gagau gague gagão gagés gaial gaiar gaios gaipo gairo gaiza gajar gajão galar galas galbo galha galho galos galão galês gamar gambo gambu gambá gamão ganau gando ganga gango ganha ganho ganim ganir ganiz ganja gansa ganso ganta gantó ganza ganzi ganzé ganês garau garbo garde gargó garra garvo garão garça garço garôa gases gaspa gasta gasto gatal gatar gatas gateu gatil gatos gatum gatão gaudó gaulo gauro gauss gauza gavar gavão gazal gazar gazel gazeu gazia gazil gazua gazão geado gearo gease gebar gebre geena gelar gelba gelda gelfo gelha gelmo gelos gelva gemar gemas gemer genal genge genia genoa genol genro gente geode geodo geoso geral gerar gerbo gerir germe germo gerno gerre gerém gerês gesso gesto geteu geína giaur gibli gibão giclê gicló giglê gilas gilía gimbo gimel gimão ginco gindo ginge ginja giota gipso girar gireu giros girão giteu gizar glacé glaro gleba gleia glena glete glial glide glifo glino globo glomo glote gluma glute gluão gluôn gneto gnomo gnose goane goano gocho godes godão godôs goela goete gofer gogós goiar goita goiti goiva goivo goiás golar golas goldi golfo golga golim golpe gomal gomar gomas gombe gombô gomes gomia gomil gomor gonar gonde gondi gondo gonel gongá gongó gonzo goral gorar goraz gorca gorda gordo gorga gorja gorão gosba gosma gospe gosto gotas gotra gotri gotão gouda gouli goulo gouro gouve govar gozar gozim gozão graal grabe grade grado grafo graio grajo grama grand grapa grato grave graxa graxo graça grebe grebo greco grede grega grege grego greia gremo grená grepo greva greve grias grilo grima grisu grisê grode groir grolo gromo grota grous groxo grual gruau grude gruim gruir grupo gruta grãos guaco guacá guado guaiá guaió guaiú guaje guaju guajá guano guaná guapo guaru guará guató guaxe guaxi guaxo guaçu guebo guede gueja gueli guere gueri guete gueto gueve guexa guiar guias guibo guibá guibé guico guife guigo guina guiné guipá guira guiri guiti guito guizo guião gular gumba gumbo gumbé gunda gunde gundi gundu gunga gungo gunho gunji guntó gural gurbi gurca gurde gurma gurra gusla gutar gutas gábio gáfio gálax gáleo gálio gáseo gávea gázeo gázio gâmia gânia gébia gélis géron gêmeo gênio gíbio gídio gígia gígis gírio góbio gódia gónis gônio gúlue hacer hadji hajul halde haler halfe halma halvá hamba hamsa handa hango hanha hanoa hansa haoma haplo hapto haras harda harlo harpa harto harão harém haste hauçá haver hebro hecto hedra hemal hemia henry hepta heras heril herma heroo herse hertz heréu herói hesse hetar heteu hetmã hetol heveu hexal hexil hexol hialo hiato hiava hicso hidno hidra hidro hiena hifal higro hilar himba hindi hindu hingo hinir hiper hipno hipte hirco hirpo histo hobby holco holão hombo homem homeo homia homum homão hongo honor honra hoplo horal horar horas horda horeu horrá horsa horta horto horão hosco hoste hotel https huala huamã huane huari huela huido huini hulha humbe humbi humbo humor hungo hupdá hurra husma huíla hábia hábil háden hálex hális hálux hápax hânio héduo hélio hélix hépia hévea híala hífen hília hímen hírax híria hópea hópia hóssi hóvea húmea húmil húmus iaera iafis iaguá iaiás iambe iambo iamém iaméu ianam iande iandu ianga iansã ianvo iaque iatal iataí iatro iauma iaupê iaúvo ibalé ibaró ibeji ibere ibero ibira ibiri ibiró iboga ibope iboza icaco icala icana icaçu icbal icelo iceno ichão icica icipó icomo ictal ictio icuns icurê idade idate ideal idear ideia idose idoso idria idrol iduna ieixa ielmo iento ietim ifata igabo igaci igala igapé igapó igara igbas igbim igoga igual iguar igupá iiabá iicaí iinis iinxé ijebu ijexá ijoco ilaís ilese ileso ilhal ilhar ilhas ilhoa ilhéu ilipé iliza ilota iltra iluca iluso imago imala imame imamo imboá imbus imbés imene imido impar impio impol impor imune imuno inajá inajé iname inamu inaré inato incas incha inchó incro india indjo inexo infer infra ingaí ingre ingué ingás inhés inite injou inlás inoma inter intra inube invar invés inçar iobar iodar iodol iodos iogas iogue iolau iolco ionte ipaca ipadu ipeca ipecu ipetê ipeuí ipiti ipsis ipuca irade irado irajá irani irari iraçu irene ireno irerê irial iriar iriju irino irirá irite iriva irmão irmãs iroco irone irono iroso iruri iruçu isala isaro iscar iscas iseio isele islão isoca issei isseu istmo istro isuro isuso itaca itano itapu itati itauá itobi itral itrol ituna ituás ituís iuane iulãs iupuá iurte ivaol iveca ivesa ivirá iviró ixião ixode ixodo ixora ixíea izuzo iácio iásis iátio iódis iótio iônio iúcea iúque jabre jabão jacas jacre jacus jacuá jacuí jades jadão jaffé jagaz jagre jague jaguá jaicó jaina jalde jales jalia jalne jalão jaléu jambi jambo jambu jambé janal janar janaú jande jandu janfa jango jangá janja jantá japim japiú japus japué japuí japão jaque jaquá jardo jarro jarrá jarás jaspe jasso jatar jataí jatis jator jatos jaula jauna javaé jazer jaçaí jeans jecas jegre jegue jeicó jeira jeito jejes jejum jembé jemiá jeová jepiá jepió jeque jequi jerra jessé jesus jetaí jetom jicão jiefo jievo jiles jimba jimbe jimbo jinge jingo jinje jipio jipis jipão jique jiqui jirau jiroé jitaí jitsu jiçui joana joane jobar jocos joeta jogar jogla jogos jogão joias joina joint joios joiça jolar jolco jolda jolga joliz jongo jonçu jorge jorim jorne jorro josés jotas jouja joule jouça jovem joçal joíba joões juami juana juari juati jubaí jubeu jucas judas judeo judeu judia judum jugal jugar jugos jugum juina julho jumbo junco jundo jundu jungo junho junta junça jupiá jupuá jupão juqui jurar jurão justa jusão jutas jutaí juuna juíza juízo jácea jácio jáleo jápix jânua jênia jógui jósia jônio júvia khmer labas labor labro labão labéu lacar lacha lacmo lacni lacno lacol lacre ladim ladra ladro ladão lagar lagoa lagos lagão laico laija lailo laime laitu lajar lajem lajão lalar lalau lalia lalna lalás lamas lambe lambu lamel lamna lampo lanar lanas lande landi landu landó langi lango lanho lanti lança lançó lapar lapas lapim lapiá lapre lapso lapuz lapão laque larau lardo larga largo larim laroz larro larva laréu lasca laser lasmó latas later latim latir latão laude laudo lauié laulé lauro lauto lavar lavor lavra laxar lazer lazão laços lação laúza leais lebre lecal lecre ledol ledor ledos ledra leeia legal legar legba legis legão leila leino leite leito leiva leixa leixe lelés lemba lembo lemna lemos lempa lenca lende lendu leneu lenga lenha lenho lenir lento lenão lenço leoas leoba leone lepas lepes lepra lepto leque lerca lerdo lerna lerpe lesar lesas lesco lesim lesma lesos leste lesão letal leteu letra letro letão leuco leude levar leves levez lexia leões lhama lhano liabo liame liana liase liaça libar libau liber libra libré libua liceu lichi licne licor licra licto lidar ligal ligar ligas ligbi ligeu light lilás limar limas limax limbo limos limpa limpo limão lince linco linda linde lindo linfo linha linho liode liopo lioto lipes lipse liral lirão lisas lisga lisim lismo lisol lisos lispa lispe lissa lisso lista litar litor litro litão livel livor livre livro lixar lixas lixos lixão lizar lição liège loaco loasa lobal lobar lobaz lobby lobos lobão local locar loena logar logba login logon logue loibé loios loira loiro loisa loiça lomba lombe lombi lombo lomué lonas lonca londo longa longe longo lonja lopes lopso loral lorca lorde lorfo lorga loros lorpa lorto losma losna lotar lotos louca louco loura louro lousa louva loção luaco luada luale luane luano lucas luchã lucmo lucro lucão ludar ludro lueda luena lueta lufar lufre lugar lugol lugre luico lulas lulus lulão lumbo lumes lumpo lunar lunda lundu lunel lunfa lungo lunil lupar lupaé luque lurar lurda lurgo lurta lusco lusol lutar lutos lutra lutsé luvar luvas luxar luxaz luxos luzes luzia luzio luzir luziê luéea luíla luíme luína luísa lábeo lábil lábio lácio lácon lágis lájea lápis lária lárix lásio láteo látex látia lâmio lâneo lânio lébia lécia lédea légua lélia léops lépis lépus léria léxis lêmea lêmur lêneo lênoa líbio líbuo lícea lício líder lídia lídio lígeo lígio límeo líneo lípia lípoa lírio lísio lítio lítuo lívia lízia lócus lódão lófio lógea lójia lólio lóqui lório lósia lóteo lótur lótus lóvia lóxia lômis lúcia lúcio lúdio lúfia lúmen lúmia lúpia lúpus lúria lúteo maari maber mabiú mabré macal macau macaá macaé macha macho machê macia macio macis macié macla macoa macro macua macés madim madje madre maeio maeta mafaú mafor mafra mafua magal magaí magba magda magma magna magno magné magra magro mahdi maiar mails maino mainá maior maios maire mairu mairá maita maiua maião majil major malar malas males malgo malha malho malim malta malua malva malvo mamal mamar mamas mambi mambo mambê mamoa mamua mamum mamuí mamãe mamão manar manas manau manaí manca manda mandi mando mandu mandé manel manga mango mangu manha manho mania manil manir maniú manja manju manos mansa manso manta manto manua manul manuê manés maona maore maori mapas maple mapuá mapão maque maqui marar marau marca marco mardo marel mares marfi margã maria marim marií mariô marja marmo marno maroa marrã marso marta marte marto maruá maruí marão maréu masca maseu massa masto masué matal matar matau mates matia matiz matos matué matão matéu maula mauné mauro maurá mauês maviá mavua maxim mazar mazeu mazia maçar maçom maços mação maçãs maíca maúba maúca maújo maúlo meaco meago meano meapo meari meato mebou mecha mecru medir medol medão meias meigo meiju meios meiri meiru meião melar melba melca meldo meles melez melfo melga melgo melhã melia meloa melro melão membi membé menar menas mende mendi mendo meneu menga menha menia menim menir menor menos menso menta mento menês meolo meoma meote merca merce merda merim merió merlo meros merro merua merué meruí merém mesas meses mesmo mesna messe mesão metal meter metil metim metiê metol metro meudo meuns mexer mexes mexir mexão mezeu mezzo meúco meúle mfeca mfiti mhari miada miama miami miana miaos miaro micar micas micho michê micos micra micro micão midau mideu mielo migar migas migma miina miite mijar mijas mijos mijuí mijão milde mileu milha milho milpa milvo milão mimar mimbi mimbo mimos minar minas minaz mindá mineu mingo mingu minha minho minje minke minol minor minta miode mioga miojo miolo mioma miopa miose mioto mioxo mique miqui mirar miras mirgã mirim miris mirió mirmo miroé mirra mirto miruí mirzá mirão misgo misná missa missó mista miste misto mitis mitra mitua miuda mixar mixia mixna mixos mizeu miúde miúdo miúfa miúlo miúro miúva miúça mnese moabi moacã moado moafa moana mocar mocha mochi mocho mocim mocoa mocsa mocuí modal modas modem modos modus moeca moeda moego moela moere moeso moesu moeta mofar mofos mogai mogno mogol mogor mogué mogão moico moira moiro moita moixe moião mojar molal molar molas molde moldo molei moles molge molha molhe molho molim molir molua momar mombe mompé monas monco mondé monel monfa monfi monge mongi mongo mongu monho monhé monir monja monjo monos monox monso monta monte monvo moogo mopla moqui moral morar moraí morbo morco morde mores morfe morfo moril morim mormo morna morro morse morso morta morte morto morxi morão morôs mosbá mosca mossa mossi mosto motar motel motim motor motos motum mouco moule moura mouro mouse mouta mouxe mover moxar moádi moáli moças moços moção muaco muafo muaje mualo muame muana muane muata muave muche muchi mucia mucol mucor mucos mucro mucum mucuá mucué mucuí mudar mudas mudez mudir mudos mudra mueba muela muele muene muere muezo muflo mufti mufuí mugem mugir mugre mugué muieu muirá muito muitá mujau mujem mujia mujil mulai mulas mulei muleu mulgu mulim mulme mulso multa multi mulua mulum mulói mumbo mumbé mumua mundo mundé mungo mungu munho munir muniz munjé munsi munto muoco muolo muque mural murar murco murim muriá murle muros murre murro murso murta murto murua murum muruí murzá murça musal musas musco museu musgo musgu musmé musse musto mutel mutia mutoa mutom mutoé mutra mutum mutuã muuba muviú muxém muádi muári muâni mução muíla mvdol mácea mádia máfia mágis mágoa málus máseo máser másio máter mátri mânea mébia mécia mécum média médio médon méleo méloe méone méono méroe mésio méson méssu mésua mévia mézio mício mídia míleo mílio mímon mínio míope mísio mísis mítim móbil mócis módio mólia mólio móqua mórea mório móvel múgil mújio múleo múlio múmia múndi múnia múnus múrex mútuo múzua nabal nablo nabos nache nacre nacua nadal nadar nadas nadim nadir nados nadém nafil nafir nafta nagar nagas nager nagia nagoa nagor nagui nagul nagão nagôs naibe naide naife naifo naire nairo naixó nalgo namau namaz nambe nambi nambu nanal nanar nandi nando nandu nanga nanja nanás napeu naque naraz narco nardo nargo nario nariz narlo narsa narte narça nasal nasse nasso natal natas natil natio natro nauai nauga naulo nauro nauta nauês naval navaó naves navim navio navém nação naïve ndala ndulu nebel nebri necro necto nedaí nedum neera nefro negar negas negra negro negus negão neido neldo nelma nembo nemeu nende nendi nengo nenho nente neném nepal nepos neque neral neres nerol nerto nervo nervu neseu nesse neste nesto netos neuma neuri neuro nevar neves nevri nevão ngana ngola nguta nguês nhaca nhama nhati nhato nhele nhimó nhoca nhole niaia nialo niama niboé nicar nicas nicol nicti nicês nidar nidor nielo nifal nifão niger nigra nilgó nimas nimbo nimpa ninar ninfa ninga ninho ninja niopó niple nipto nipão nisco nisei niseu nispo nisso nisto nisão nital nival nobel noble nobre nocar nocha nodal nodar nodos noema noeno noese noete nogai nogal nogão noise noite noiva noivo nojar nojos nolha nomes nomia nonal nonde nondo nones nonga nonos nooca nopal nopra norbu norma norna norso norte norça nossa nosso notal notar notas notro noute noval novar novas novel novos noxal nozes nozul noção noéis nubeu nucal nudez nuelo nueza nujol numbe numbu numes nunca nunce nundo nunes nungo nuper nuruz nutar nutum nuvem nuvol nução nuíma nyhan nylon nzila nábis nábão nácar nágua nájir nárea náseo násio nássi násua nátia návea návia náxio názia názir nâmia nânia nédio nédji nélia néone néper népia nério néseo névoa nênax nênio nígua nílio nímio nínji nírex nísia nísio níton nível níveo nóbis nócio nódio nódoa nório nóteo nóvea nóvio nóxio nômeo nônea nônex nônio núbil núbio núcio núfar númen núria núveo núxia oanda obane obeba obeso oboaz obori obrar obras obsia obter obutu obvir ocaia ocano ocapi ocaso ocelo ocida ocoto octal octil ocumé odara odedé odeão odiar odico odila odino odite odito odjás odone odule odéon oeste ofaié ofato ofeso ofira ofite ofito ofurô ogamo ogano ogodô ogoni ogudê oguim oguxó oiacá oiana oiapi oiara oigar oincá oirar oiros oitis oitão oiçam olabo olada olaia olalá olaré oleal olear olede olelé oleno oleol oleré olhal olhar olhas olhos olhão oligo olina olira oliva olmos olobó oloco olodé oloma olubó oluás omado omaha omaiá omalo omalá omani omano omaso omata ombro ombrã omelê omeme omete omiri omnes omolu omoma omulu onaga ondar ondas ondim oneta onfra onfuá ongue onico oniro onixe onoba onone ontem onças opaba opaco opaié opala opelé opiar opimo opsia optar opção oqueá oquim oquié oraca orago orano orate ordem orear orega orela orete orfno oribi orica orite orixá oriza orjal orlar orleã orlon ormuz ornar ornis orobó oromo oropa orque orqui orseu ortol oruco orupá oruzu orçar orçaz osana osela osler osmia osmol osona ossos osteo ostra ostro oteca otelo otina otins otite otoba otojo otoma otomi otona otoni otoro otose ototó ouari ouaru oudre ougar ourar ouros ourém ousar outar outro outão ouvir oução ovate oveva ovino oviua oxale oxalá oxeba oxeol oxera oxilo oxima oxina oxião oxono oxura ozear ozena ozolo ozueu oásis oécio oéone oídio paari pacas pacau pacaá pacaí pacho pachã pacol pacos pacus pacuá pacão pacém padeu padma padre paduá padês paetê pafuá pagar pagel pagem pager pageu pagos pagou pagro paguá paguê pagão paica pailó paina paiol paitá paixa paião pajaú pajem pajeú pajão pajés palar palas palaú palco paleo palha palma palor palos palta palão pambo pamoá pampo panal panar panco pancá panda panga pangó panhe panhi panje panos panri panró panta pantó panão paolu papai papal papar papel papeá papos papua papuo papão paque paqui paquã paral parar parau paraó parba parco parda pardo pares pareô pargo parir paris pariá parma parno parné parol parse parte parto parum parus paruí parvi parvo parvu passa passe passo pasta pasto patas patau pataz pataí patel patim patis patiá patos patoá patum patuá patão patém paual pauda pauis paula paulo pauls pausa pauxi paval pavio pavoa pavol pavor pavão paxaú pazão paçal paíba paúna paúra peana peane peaça pebas pecar pecte pecém pecói pedal pedir pedra pedro pegar pegas pegma pegol pegos pegou pegão peido peipá peito peixe pejar pejos pelar peles peleu pelga pelia pelma pelor pelos pelta pelve pelão pelém pembe pemom pempa penal penar penas penca pence penco penha penia penol penta pente penão peona peote pepel pepes peplo pepsé pequi peral peras perau perca perce perda perde pereá perna perne perno peroá perro perrê persa perto perua perum perus pesar pesca pesmé pesos pespe pesse peste pesão petal petar petas petim petit petiz petiá petiú petos petra petro petum petão petém peumo pexia pexim pexão pexém pezes pezão peças peões peúco peúga peúle peúva piaba piaca piadé piadô piafé piaga piano piapé piaus piauí piava piaço pical picar picas picaú pichi piché picle picoa picos picre picro picto picul picum picuá picuí picão pidão piego pielo piese pieze piezo pifar pifão pigal pigar pigeu pigia pigma pigro piguá piina pilar pilau pilha pilim pilma pilra pilão piléu pinar pinaz pince pinda pindi pindu pindó pinel pinga pingo pinha pinho pinhé pinol pinos pinta pinto pinéu pioca pioia pioié piola piona pioró piose pipal pipar pipas pipiô pipra pipão pique piqui piral pirar piraí piraú pirca pires pireu pirex pirgo piria piris piriz pirol piroá piruá pirás pirão pisar pisca pisco piseu pisos pissa pisão pitar pitas pitiá pitiú pitom pitos pituá pituí pitão pitém pitéu pixel pixuá pixéu pizza piões piúba piúca piúgo piúna piúva placa placê plaga plana plani plano plapo plato plebe pleno plexo ploce plome plomo pluge pluma pluri plush pluto pléon pneus pnigo poaia poare poaçu pobre pocar poche pocho podal podar poder podoa podre podão podói poejo poema poeta pofia poial poiar poios poisa poita poiçá pojar polar polau polca poldo polho polim polio polir polje polme polmo polom polos polvo polão pomal pomar pomas pomba pombe pombo pomes pomos pompo poncã poncó ponda ponfo pongó ponhê ponis ponjé ponom ponta ponte ponto poone popiã popão popôs porca porco porei porme porno porra porre porro porta porte porto porém porós posar posca posta posto potes potro potum potão potós pouca pouco poule poulo poupa pousa pouso povos povão poçal poços poção prado praga praia prais prajá prana prase prata prato pravo prazo praça prear prece prego preia prelo presa preso preta preto preás preço prima prime primi primo prino prior prita prius prião proal proar proas probo proco procá proiz prole prosa proto pruca pruga pruir pruno préon príon psalo psama psaro pseca pseso pseto psico psilo psoco psofo psolo psora ptena ptere ptero ptise ptose puaia puaço puaçu pubar pubas pucho puctu puctó puder pudim pudor puela pueri pujar pular pulas pulga pulgo pulha pulim puliz pulos pulão pumbo punas pundé punga punho punir punks punra pupal pupar pural pureu purga purim puros puruí putal putas puviá puxar puxas puxos puxão puzos puçás puíta páder pádoa páfio pálea pálio pápio pário pársi páteo páter pátio pávia páxia pânax pânis pânus pélio péone pépia pênea pênio pênis pêros píceo píere píero pífio pígeo píjin píleo pílio píneo píono píper píqua pírea pírio píseo pítio pítis píton píxis pódex pódio pódon pógea pólen pólex pólis pólux pório pótea pótia póvoa pônei púbis púgil púlex quaco quado quaga qualé quari quark quará quaró quasa quase quati quatá qubit quebe queca queci quecé queda quedê queia quelé quemi quemo queno quepe quera queri quero querê quete queto queza quibe quica quicé quicó quido quija quile quili quilo quime quimi quimo quina quino quipo quipá quipé quire quiri quiro quita quiti quito quiuí quivi quixa quixó quiza quota quáli quépi rabal rabaz rabdo rabel rabil rabos rabão racaú racha racum radar radio radão rafar raglã rague raial raiar raias raide raile raiom raios raiva raivó raião rajar rajão ralar ralos ralão ramal ramar ramas rambo rameu ramie ramno ramos rampa ranal ranco range ranho ranus rapar rapaz rapel rapiá rapão rapés raque rarar raras raros rasar rasas rasca rasga rasos raspa raste rasto rasão ratar ratel ratim ratio ratos ratão rauli razão raçor ração raíta reais rebar rebém recar recha rechó recos recto recão recém redes redil redox redém refil refém regal regar reger regma regos regra regão reide reima reino reivó rejão relar relfa relho relva remal remar remas remel remir remix remos renal renda renge rengo repes replo repto reque reriú respe respo ressa resta retal retar reter retor retos retre retro reuma revel revém revés rexio rezar rezão reína reúso riana riano riata ribar ribas ricas ricos ricto ricão riete rifar rifeu rifte rifão rigar rigol rigor rigos rijal rijar rijos rijão rilar rilha rilos rimar rimas rinal rinco rinto rioja riola ripal ripar ripeu ripia ripão rique risor risso risão ritas ritão rival rixar rixas rizar riçar riçol riúta roalo robaz roble robot robôs rocal rocar rocas rocaz rocha rocim rocló rocão rodal rodar rodas rodel rodes rodim rodos rodão rogal rogar rogos roila rojar rojão rolar rolas rolaz rolha rolho rolim rolos rolão romar rombo romeu rompe romão romãs ronca roncó ronda rondé rondó ronga ronge rongó ronha ronim rontó roque rorar rosal rosar rosas rosca rosto rosão rotar rotas rotim rotor rotos rouba rouco rouge round roupa roxas roxos ruano ruaça rubai rubim rubis rublo rubor rubra rubro rubão rudez rudão ruela rufar rufes rufol rufos rufão rugar ruges rugir ruins ruiva ruivo rular rulul rumar rumes rumor rumos rumpi runcó rundo rungã runim runlé runtó ruolz rupar rupia rupsa rupto rupul rural rusco rusma russa russo rutal rutar rutas rutim rutul ruçar ruças ruços ruína rábia rácio rádom rádon ráfia rágio ráqui rátus râmeo rébus récio récua rédea rédia régia régie régio régua rénio répia révoa réxia ríade rício rígel rígio rímel rínio rípio rítio ríton rívea róber róbia róbor róbur rócio ródeo ródio rópia rósea róseo rósio rótia rúbeo rúbio rúfio rúgbi rúgio rúmen rúmex rútea sabal sabaó saber sabeu sabin sabir sabiá sabiú sable saboi sabor sabra sabre sacal sacar sacas sacaí sacha saché sacis sacos sacra sacre sacro sacta sacti sacué sacão sadal sadim sadio sadrá sadão saeta safar safas safer safio safos safre safão sagai sagaz sagez sagma sagui sagum sagus saguá saial saias saibo saica saide saiga saijé saino saint sainé saipé sairi sairé saium saivá saixé saião sajum sajus salas salaz sales salmi salmo salol salpa salsa salso salta salto salva salve salvo salão salça salém samba sameu sampé samur samão sanar sanco sancã sango sanha sansa santa santo santé sanãs sapal sapar sapeu sapim sapos sapro sapuá sapão sapés saqui saqué sarah saran sarar saras sarau sarca sarco sarda sargo sarna sarné saros saroé sarro sartã saruá saruê sarão saudi sauim sauiá sauna sauni saupé sauro saurá sauás sauís saval saviá saxes saxão sazão saíco saída saído saíra saíta saúba saúco saúde saúva scone scope score scène seada seara sebas sebel sebes sebos secal secar secas secos secto sedal sedar sedas sedão sedém sefel sefia segar segne segno segão seibo seice seima seios seira seisa seita seiva seixo seiça selar selha selim seloa selos selva selão sembê semio senal senas senda senes senha senho senil senra senso sensu sento senão sepse seral serbo serfo seriú serja serna serpe serra serro servo serás sesgo sesto setar setes setia setor setos setra seval sevar sexar sexos sexta sexto sezão seção short shows shoyu sialo siame sibar siclo sidos sidra siena sifão sigeu sigma sigmó signo silfo silho silte silva silvo simbi simbo simum simão sinal sinar sinas sindi sindo sineu singa sinhá sinhô sinos sinxó sinão sioba siode siote sipai sipia sique sirfo siris siriú sirló sirma sirte sirzo sisal sisar sisgo sisor sisos sissó sisão sitar sitos sitra siusi sivom sivão sizau skate slide snobe soaje soajo soala sobeu sobpé sobre socar socio soclo socol socos socoí socão sodar sodra sofia sofré sofás sogar sogro soguá soila soito sojas solar solas solau solaz solda soldo solho solos solta solão somar sonar sonda songa songo sonos sonso soplo sopor sopra sopão soque soral sorar sorbo sorda sorgo sorna soror soros sorte sorça sosso sotar sotaã sotia sotos sousa souza sovar sovro sovéu sozal soíma spins split spray stafe stato steno stilb stoma stops stout strip suajo suano suare suaro suave suazi suaço suaçu subir sucar sucho sucos sucre sucto sudar sudro sudão sueco suede sueto suevo suflé sugar suiná sujar sujas sujos sujão sular sulfo sulia sulão sumbo sumir sumos sundo sunfa sunto suome super supor supra sural surda surdo surgo surim surno surnu suruí surça sushi sussu susão sutar sutil sutiã sutra suvão suxar sução suída suíno suíte suíça suíço suômi svava sábio sáfeo ságio sálio sálix sápio sável sáxeo sâmea sâmio sândi sânie sânio sécia sécio sécua sédia sélio sépio séqui série sério sérum sésea sésia séter sêmea sêmen sêmis sênio sício sícon sídeo sífia síler sílex sílis símel símil símio sínus sírex sírio sítio sóbio sócia sódio sóleo sólio sórex sória sósia sóter sótão súber súcio súmea súrio súsio taacã tabaz tabla taboa tabor tabua tabão tacar tacaú tacle tacos tacto tacuá tacão tafal tafiá taful tagal tagaz tagba tagma tagna tagra taguá taibu taico taifa taifó taiga taipó taira taita taixi taixo taiás tajal tajás talar talas talco talha talhe talho talim talma talmi talol talos talpa talão tamba tambi tambu tambó tamis tamuz tamão tanal tanar tando tange tanho tanso tanto tantã taoca tapar tapii tapir tapiz tapiá tapiú tapoã tapto tapua tapão taque taqui tarar tarau tarca tarde taria tarim tarol tarpa tarro tarso tarte tartã tarão tasna tasto tatau tataí tatra tatsu tatus tatuí tatzé tatás tauná tauro tavel tavão taxal taxar taxis taúva tchau teada teame teano tearo tease teate teaça teaçu tebas tebeu tecal tecar tecas tecer tecno tecto tecum tedéu tegbo tegme tegui tegão teigo teima teira teiru teiró teité teixe teixo teiús telar telex telha telim teliz telso telão temas temba tembi tembé temer temné temor tempe tempo temão tenar tenaz tenca tenda tengo tenor tenro tense tenso tenta tente tento teoro teose tepor teque terai terbo tereu tergo terio terlo terma termo terol terra terso terça terçó terém tesar tesas tesbi tesla tesno tesos tesse testa teste tesum tesão tetar tetas tetim tetos tetra tetro tetéu teuto texas texto teína teúba teúdo tiacé tiago tiano tiapi tiara tiatã tibar tibel tiber tical ticar ticos ticoá ticto ticum tidor tiela tiena tietê tifeu tiflo tifão tigre tigão tiito tilar tilho tilim tilos timar timba timbu timbé timbó timia timol timor timão tinca tinga tinge tinhó tinir tinor tinta tinto tinão tioco tione tiotê tipas tipis tipió tiple tipos tipói tique tiqui tirar tiras tiraz tireo tirió tiros tirso tirta tirão tisco tisso tissu titim titio tiupá tizio tiziu tição tiúba tiúva tlaco tmema tmese toaca toano tobin tobiu tocar tocho tocló tocos todos toeza tofel togar togói toira toiro toita tojal tojos tolar tolas tolaz toler tolil tolos tolpe tolva tolão tomai tomar tomba tomia tomim tomos tomás tomão tomés tonal tonar tonca tondo tonel toner tonfe tongo tonho tonia tonoa tonta tonto toona topar topaz topos toque toral torar toraí torba torca torce torda tordo torga torgo torna torno torom toros torpe torre torso torta torto torão torém tosar tosga tosso tosta tosão total totem touca toupa toura touro touta toxia traco trade traga trago trair trale tralo trans trape trapo trara trava trave traça treco tredo trefe trefo treme tremó trens trenó trepa trere trero treso treta trevo treze trial triar tribo trico tridi triga trigo triol trios tripa trips tripé tripó trião troar trobo troca trofo troge trole tropa trota truco trude trudo truta truxu truão tsela tuaca tuaiá tubal tubar tubel tubim tubos tucho tucum tucuí tucão tudel tudos tudro tudum tufar tufos tufão tugir tugra tugue tuias tuins tuiué tuiús tujol tulha tumba tumor tunal tunar tunco tunes tungu tupir tupis tuplo tuque turar turaí turbo turbé turca turco turdo turfa turfe turma turno turnê tusco tussi tusto tutar tutor tutti tutum tutão tuíra tácia táfio táler tálio tálus tásio tátil távoa táxon tâmia tâmil tâmul tédio télio tésio tésis tétio tétis tétum têmio tênea tênia tênio tênis tênue tíade tíaso tíbio tício tídio tífia tífis tílea tília tílio tíloa tímio tínea tíner tírea tíris tócai tócia tódea tógua tólia tópia tórax tório tóron tózia tômio tômix tônus túber túlio túnel túnis tútsi uabuí uaicá uaimá uaina uaipi uaitá uaiua ualua uambé uamói uanda uanga uanhi uanhã uaniá uapés uaqui uariá uasca uassu uaupé uauri uaurá uauçu uaxuá uaçaí uaçus uaíba ubaia ubari ubatá ubeba ubelê ubins ubira ubuçu uceno uchão ucila ucimá ucola ucubu udana udasi udino udora ugabe uiapé uiara uiari uigur uiqué uiruu uirás uivar uivos ujará ujica ulano uleda uleia ulema uliia ulite ulnal ulnar ulopa ulose ulota ulrei ultor ultra uluba uluco ulufe uládi umari umauá umblo umboá umbro umeri umiri unade unani undar undaí undos unedo unelo ungir ungui unhar unhas unhão unida unioa união unona untar untor untué unués unção uongo upema uperu upião upupa uraca urago urais urali uralo urare urari uraçu urdir uredo ureia urgir urina urnas urrar urros ursos urubu urucu urulu urupê urutu urzal urzes usina usmar ussia ustir ustos ustão usual utana utata utena utero utoca utota uvaia uvato uvaça uvaçu uveal uvite uxiva uágua vaali vacal vacar vacas vaceu vacum vacuá vacão vadeu vafro vagal vagar vagem vagir vagos vagão vaiar vaila vaipe vaira vaitá vaixá valar valas valdo valer vales valga valgo valia valor valos valva valvu valão vamos vampa vampe vampi vanga vante vapor vapuã varal varar varas varge variz varja varli varno varoa varre varve varvo varão vasal vasol vassá vatel vaurá vazar vazas vazão veado vedal vedar vedor vedro veeme veiar veiga veios veiro velar velas velha velho velon velos veloz velta venal venda venha venta vento vepre vepsa veras veraz verbi verbo verde verga vergê veril verme verpa versa verso verve verão verça vesco vesgo vespa veste vetar vetor vetos vetão vexar vezar viado viana viara vibal vichi victo vidal vidar vidas video vides vidma vidro vielo viena vieza vigar viger vigna vigor viiia vilar vilas vileu viloa vilro vilta vilão vimar vimba vinal vinda vindo vinha vinho vinil vinoa vinte vioco viola viral virar viras vires virga virgo viril virol viros virte visar visco viseu visgo visma visom visor visos vista visto visão vitae vital vitor vitre vitro vivar vivas vivaz viver viviú vivos vivre vizir viçar viúva vlemé voata voaço vocal vodca vodum vogal vogar vogas vogul voile voixo volar volta volte volts vonda voraz vorás vosso votar votos vouvê vovós vozes vreia vrijá vriti vrídi vuapa vulco vulgo vulso vulva vumbe vumbi vunar vunda vunje váceo vácuo vágil válea válio vário vátio vátua vélea vélia vélum vénus vério vênia vício vícoa vídia vídua vígil vímea víneo víreo víria vírus vítex vítis vóbis vólei vômer watts weber xabão xabéu xacra xador xaile xalma xambá xampu xangó xaorô xaque xarau xarda xarel xarém xaréu xaual xauim xaxim xeica xelim xelma xenar xenos xeque xereu xerez xerga xerox xerre xerva xerém xeura xexéu xibio xibiu xiita xilol ximbo ximbé ximão xinar xinje xintó xique xirua xisto xitau xocar xogum xonar xorca xordo xossa xotar xuatê xucro xénio xénon xífio yocto yotta zabro zabés zacaí zacum zagal zagar zagor zagre zague zagão zaida zaidi zaimo zaine zaino zaire zambi zambo zambé zanal zande zanga zante zarco zargo zarro zarão zavar zavra zebra zebus zefir zelar zelha zelos zende zenir zepto zerar zerbo zeros zesto zetta zeugo zigue zilro zimbo zinco zinga zinho zinir zipar zirbo zirra zoeia zoico zoide zoilo zoina zonal zonar zonas zoose zorra zorro zoupo zoura zuate zuavo zucar zucos zular zulos zunar zunda zunir zupar zurca zurpa zâmia zãibo zínia zíper àbeça ábaco ábaro ábato ábavo ábies ábiga ábsis ábsus ácade ácano ácare ácaro ácato ácave ácavo ácero ácido ácino ácipe áclis ácnea ácnua ácome ácope ácopo ácore ácoro ácron áctio ádine ádino ádipe ádipo ádito áfaca áfilo áfodo áfono ágamo ágape ágaro ágata ágate ágeno ágida ágino áglia ágmen ágnus ágolo ágono ágrio águam águas álacr álalo álamo álbum álcea álcis álemo álhia álibi álica álico álife álime álita álofo álogo álpea álqua álula álveo ápage ápeto ápice ápida ápiro ápode ápone ápono áporo ápoto ápulo áqueo árabe árabo árbio árcio árdea árduo áreas árgio árido ársis árula ásaro áscio áscon áscua áspis áster ástur átaco átavo átele ático átila átimo átipo átomo átono átrio áulax áurea áureo ávido ávila áxico áxilo áxone ázigo ázimo âmago âmbar âmios âmnio ânimo ânsia ântia ânulo ébano ébeno éblis ébrio ébulo écano écico écope éculo édalo édico édipo édito éfeta éfiro éfode éfodo éforo égide égrio éguem élafo élege élico émulo énula épico época épula épura équio équis érano érbio érebo éreis érgio érice érico érina érion ésimo ésipo ésoce éssuo éster ésula étego ético étigo étimo évano êider êmero êmese êmico êmide ênico ênsis êuria êxaco êxito êxodo êxule íamos íbice ícaro ícone ícono ícore íctis íctus ídolo ígneo íguem íleon íleus ílice ílion ílium ínaco índex índio índri índua íngea íngua ínion ínope ínsua ínubo ínula ínvio ípida írpex ísate ísops ítaco ítalo ítame ítamo ítrio íxalo óbelo óbice óbito óbolo óbulo óbvio ócrea óculo ófris ópalo ópera ópido órfia órfão órgão óscar ósido ósmio ósseo óstio ótico ótimo óvalo óvano óvulo óxido ômega úbere úbero úmero úmido úncia úncus úngue único únsia úraco úrase úrceo úrico úropo úsnea ússua ústia úvico úvido úvula",WORDS_ANS=["abrir", "acaso", "achar", "acima", "adeus", "afeto", "agora", "aguiã", "ainda", "aluno", "amigo", "amora", "andar", "anjos", "areia", "arena", "arroz", "assim", "astro", "atlas", "atual", "audaz", "aviso", "azedo", "baixo", "balde", "banal", "banco", "banho", "barba", "barco", "barro", "bater", "beber", "beijo", "bicho", "bolos", "bolsa", "bomba", "borda", "botão", "braco", "bravo", "brisa", "bruxa", "cabos", "cacau", "caixa", "calor", "campo", "canal", "canoa", "canto", "capaz", "carne", "carro", "carta", "casal", "casas", "causa", "cedro", "cerca", "cesta", "cesto", "chave", "chefe", "cheio", "chuva", "cinco", "circo", "cisne", "citar", "claro", "clima", "cobra", "coisa", "colar", "comer", "comum", "copos", "corda", "corpo", "corte", "couro", "cravo", "creme", "crise", "culpa", "curso", "curto", "curva", "céleo", "dados", "dente", "dever", "digno", "dizer", "doces", "drama", "duelo", "dupla", "dúzia", "entre", "errar", "esqui", "estar", "exame", "facas", "falar", "falso", "farol", "fatia", "fazer", "feira", "feliz", "ferro", "festa", "fibra", "filme", "final", "flora", "fogão", "folha", "folia", "fonte", "forca", "forma", "forno", "forte", "fraco", "frase", "frota", "fruta", "fugaz", "fundo", "fusão", "galho", "ganso", "garra", "gatos", "genro", "gente", "geral", "girar", "globo", "golpe", "gordo", "gosto", "grama", "grato", "graça", "greve", "grilo", "grupo", "guiar", "haver", "honra", "hotel", "idade", "ideia", "igual", "ilhas", "jeito", "jogar", "jogos", "jovem", "julho", "junho", "lagoa", "largo", "laser", "lavar", "leite", "lento", "leque", "letra", "levar", "limbo", "limão", "linha", "lista", "livro", "longe", "longo", "louco", "lousa", "lugar", "lutar", "lábio", "lápis", "macio", "magro", "maior", "malha", "mamão", "manga", "manha", "manto", "marca", "marco", "marte", "massa", "meias", "menor", "menta", "mesas", "mesmo", "metal", "metro", "milho", "miolo", "moeda", "molde", "molho", "monte", "moral", "mosca", "motel", "motor", "muito", "mundo", "museu", "mágoa", "nadar", "natal", "navio", "nação", "negar", "nervo", "ninho", "nobre", "noite", "norte", "novos", "noção", "nunca", "nuvem", "nível", "oeste", "olhar", "ombro", "ontem", "ordem", "outro", "ouvir", "padre", "pagar", "palco", "palma", "papel", "parte", "pasta", "patos", "pausa", "pavão", "pedal", "pedra", "peito", "peixe", "pente", "perna", "perto", "pesca", "piano", "pilha", "pinho", "pizza", "placa", "plano", "pneus", "pobre", "poder", "polvo", "pomar", "ponto", "porco", "porta", "posto", "potes", "pouco", "povos", "prado", "praia", "prata", "prato", "prazo", "praça", "preto", "preço", "pular", "pulga", "quase", "quilo", "radio", "raios", "raiva", "ramos", "rampa", "rapaz", "razão", "redes", "regra", "reino", "remar", "renda", "rezar", "rocha", "roupa", "rumor", "sabaó", "saber", "sabor", "sagaz", "salto", "salão", "samba", "santo", "sapos", "saída", "saúde", "selva", "senha", "senso", "serra", "sinal", "sinos", "sobre", "socio", "sofás", "solar", "sorte", "suave", "subir", "sujar", "sumir", "sutil", "sério", "sítio", "tabua", "talco", "tanto", "tarde", "tchau", "tecer", "tempo", "tenaz", "tenda", "termo", "terra", "texto", "tigre", "tinta", "tirar", "tomar", "toque", "torre", "total", "traco", "trens", "trevo", "tribo", "trigo", "troca", "tropa", "truco", "tubos", "turno", "tênis", "untar", "usina", "vagão", "valor", "vapor", "velas", "velho", "venda", "vento", "verbo", "verde", "verso", "verão", "video", "vigor", "vinho", "vinte", "viola", "virar", "vista", "visão", "viver", "vocal", "vogal", "volta", "votar", "zebra", "época", "ícone", "órgão", "único"];
 /* ---------- MENU ---------- */
 function barcode(seed,w=64,h=22){let s=seed*9301+49297,x=0,r='';while(x<w){s=(s*9301+49297)%233280;const bw=1+(s%3);if((s>>3)&1)r+=`<rect x="${x}" y="0" width="${bw}" height="${h}"/>`;x+=bw+1}return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="#1f1d1d" aria-hidden="true">${r}</svg>`}
 const K='#1f1d1d';
@@ -223,6 +441,13 @@ xadrez:`<svg viewBox="0 0 120 100"><g fill="${K}">${[0,1,2,3].map(r=>[0,1,2,3].m
 deslize:`<svg viewBox="0 0 120 100"><g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" text-anchor="middle">${[1,2,3,4,5,6,7,8].map((n,i)=>{const x=14+(i%3)*31,y=4+(i/3|0)*31;return `<rect x="${x}" y="${y}" width="28" height="28" rx="5" fill="${K}"/><text x="${x+14}" y="${y+21}" fill="#c49cf2">${n}</text>`}).join('')}</g><rect x="76" y="66" width="28" height="28" rx="5" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="4 3"/></svg>`,
 minado:`<svg viewBox="0 0 120 100"><g stroke="${K}" stroke-width="2" fill="none"><rect x="10" y="4" width="100" height="92" rx="6"/><path d="M43 4v92M77 4v92M10 35h100M10 66h100"/></g><g font-family="Space Mono,monospace" font-weight="700" font-size="20" fill="${K}" text-anchor="middle"><text x="26" y="27">1</text><text x="60" y="27">2</text><text x="26" y="58">1</text></g><circle cx="94" cy="81" r="8" fill="${K}"/><path d="M94 68v26M81 81h26M85 72l18 18M103 72l-18 18" stroke="${K}" stroke-width="2.5"/><path d="M56 42v18M56 42l12 5-12 5" stroke="${K}" stroke-width="2.5" fill="${K}"/></svg>`,
 dobra:`<svg viewBox="0 0 120 100"><g font-family="Space Grotesk,sans-serif" font-weight="700" text-anchor="middle"><rect x="14" y="4" width="44" height="44" rx="8" fill="${K}"/><text x="36" y="35" font-size="26" fill="#f08ad8">2</text><rect x="62" y="4" width="44" height="44" rx="8" fill="none" stroke="${K}" stroke-width="2"/><text x="84" y="35" font-size="26" fill="${K}">4</text><rect x="14" y="52" width="44" height="44" rx="8" fill="none" stroke="${K}" stroke-width="2"/><text x="36" y="83" font-size="22" fill="${K}">16</text><rect x="62" y="52" width="44" height="44" rx="8" fill="${K}"/><text x="84" y="81" font-size="16" fill="#f08ad8">2048</text></g></svg>`,
+cobrinha:`<svg viewBox="0 0 120 100"><g fill="${K}"><rect x="14" y="62" width="14" height="14"/><rect x="28" y="62" width="14" height="14"/><rect x="42" y="62" width="14" height="14"/><rect x="42" y="48" width="14" height="14"/><rect x="42" y="34" width="14" height="14"/><rect x="56" y="34" width="14" height="14"/><rect x="70" y="34" width="14" height="14"/></g><rect x="73" y="37" width="3" height="3" fill="#4fe3b0"/><rect x="94" y="64" width="12" height="12" fill="none" stroke="${K}" stroke-width="2.5"/></svg>`,
+paciencia:`<svg viewBox="0 0 120 100"><g stroke="${K}" stroke-width="2.5"><rect x="18" y="20" width="40" height="58" rx="5" fill="#f5efe4" transform="rotate(-14 38 49)"/><rect x="40" y="16" width="40" height="58" rx="5" fill="#f5efe4"/><rect x="62" y="20" width="40" height="58" rx="5" fill="${K}" transform="rotate(14 82 49)"/></g><text x="60" y="55" text-anchor="middle" font-size="26" fill="${K}" font-family="Segoe UI Symbol,DejaVu Sans,serif">♠&#xFE0E;</text><text x="46" y="32" font-size="12" font-weight="700" fill="${K}" font-family="Space Grotesk,sans-serif">A</text></svg>`,
+palpite:`<svg viewBox="0 0 120 100"><g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" text-anchor="middle">${['T','E','R','R','A'].map((l,i)=>`<rect x="${6+i*22}" y="22" width="20" height="20" rx="4" fill="${i===0||i===3?K:'none'}" stroke="${K}" stroke-width="2"/><text x="${16+i*22}" y="37" fill="${i===0||i===3?'#5fd3f3':K}">${l}</text>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${6+i*22}" y="48" width="20" height="20" rx="4" fill="${K}"/>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${6+i*22}" y="74" width="20" height="20" rx="4" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="3 3"/>`).join('')}</g><g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#5fd3f3">${['P','I','Z','Z','A'].map((l,i)=>`<text x="${16+i*22}" y="63">${l}</text>`).join('')}</g></svg>`,
+velha:`<svg viewBox="0 0 120 100"><path d="M47 8v84M73 8v84M18 36h84M18 64h84" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M25 15l15 15M40 15l-15 15M80 71l15 15M95 71l-15 15" stroke="${K}" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="50" r="8" fill="none" stroke="${K}" stroke-width="4"/><circle cx="87" cy="22" r="8" fill="none" stroke="${K}" stroke-width="4"/></svg>`,
+ligue4:`<svg viewBox="0 0 120 100"><rect x="12" y="8" width="96" height="84" rx="10" fill="${K}"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>{const f=(r===3&&c<4)?'#f3701e':(r===2&&c===1)||(r===3&&c===4)||(r===2&&c===3)?'#ffb02e':'#ffb02e';const on=(r===3&&c<4)||(r===2&&(c===1||c===3))||(r===3&&c===4);return `<circle cx="${28+c*16}" cy="${22+r*20}" r="6.5" fill="${on?(r===3&&c<4?'#f3701e':'#5fd3f3'):'#ffb02e'}" opacity="${on?1:.35}"/>`}).join('')).join('')}</svg>`,
+pizzaria:`<svg viewBox="0 0 120 100"><circle cx="60" cy="50" r="42" fill="${K}"/><circle cx="60" cy="50" r="35" fill="#f8e08a"/>${[[48,38],[72,40],[58,62],[78,60],[44,58],[62,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#b5352a" stroke="${K}" stroke-width="1.5"/>`).join('')}<path d="M60 8v84M18 50h84M30 20l60 60M90 20l-60 60" stroke="${K}" stroke-width="2"/></svg>`,
+truco:`<svg viewBox="0 0 120 100"><g stroke="${K}" stroke-width="2.5"><rect x="20" y="14" width="46" height="70" rx="7" fill="#e8d8c9" transform="rotate(-12 43 49)"/><rect x="52" y="12" width="46" height="70" rx="7" fill="${K}" transform="rotate(10 75 47)"/></g><g font-family="Space Mono,monospace" font-weight="700" text-anchor="middle"><text x="40" y="58" font-size="26" fill="${K}" transform="rotate(-12 43 49)">4</text><text x="76" y="56" font-size="22" fill="#1e9be8" transform="rotate(10 75 47)">12</text></g></svg>`,
 sudoku:`<svg viewBox="0 0 120 100"><g stroke="${K}" fill="none"><rect x="14" y="4" width="92" height="92" stroke-width="3"/><path d="M44.7 4v92M75.3 4v92M14 34.7h92M14 65.3h92" stroke-width="2"/><path d="M24.2 4v92M34.4 4v92M55 4v92M65 4v92M85.5 4v92M95.8 4v92M14 14.2h92M14 24.4h92M14 45h92M14 55h92M14 75.5h92M14 85.8h92" stroke-width=".7"/></g><g font-family="Space Mono,monospace" font-weight="700" font-size="9" fill="${K}" text-anchor="middle"><text x="19" y="12">5</text><text x="39.5" y="22.5">3</text><text x="60" y="53">7</text><text x="80.5" y="32">9</text><text x="29.3" y="73">1</text><text x="90.6" y="94">4</text><text x="70" y="83.5">8</text></g></svg>`};
 const GAMES=[
 {id:'teclas',n:'Teclas Pretas',d:'Toque só nas teclas pretas, de baixo para cima, sem encostar no branco.',c:'var(--lime)'},
@@ -230,13 +455,27 @@ const GAMES=[
 {id:'deslize',n:'Deslize',d:'Deslize as peças até pôr os números em ordem.',c:'var(--lil)'},
 {id:'minado',n:'Campo Minado',d:'Abra o campo inteiro sem pisar numa mina.',c:'var(--or)'},
 {id:'dobra',n:'Dobra',d:'Junte números iguais até chegar a 2048.',c:'var(--pink)'},
-{id:'sudoku',n:'Sudoku',d:'Complete a grade de 1 a 9 sem repetir.',c:'var(--yel)'}];
+{id:'sudoku',n:'Sudoku',d:'Complete a grade de 1 a 9 sem repetir.',c:'var(--yel)'},
+{id:'cobrinha',n:'Cobrinha',d:'Coma as frutas e cresça sem bater na parede nem em você mesmo.',c:'#4fe3b0'},
+{id:'paciencia',n:'Paciência',d:'O clássico de cartas: monte as quatro pilhas de Ás a Rei.',c:'#ff6b5b'},
+{id:'palpite',n:'Palpite',d:'Descubra a palavra de 5 letras em 6 tentativas.',c:'#5fd3f3'},
+{id:'velha',n:'Jogo da Velha',d:'Três em linha contra o celular ou contra um amigo.',c:'#f5f1ea'},
+{id:'ligue4',n:'Ligue 4',d:'Solte as fichas e alinhe quatro antes do adversário.',c:'#ffb02e'},
+{id:'pizzaria',n:'Pizzaria',d:'Atenda a fila de clientes, monte, asse e entregue. Loja, sabores da casa e pizzas doces.',c:'#c49cf2'},
+{id:'truco',n:'Truco Mineiro',d:'Marcador de pontos até 12, com truco, seis, nove, doze e mão de dez.',c:'var(--blu)'}];
 function bestText(id){
- if(id==='teclas'){const b=store.get('pianoCls',0);return b?['Clássico',(b/1000).toFixed(2)+'s']:['Recorde','–']}
+ if(id==='teclas'){const b=store.get('pianoCls',0);return b?['Clássico 4',(b/1000).toFixed(3)+'s']:['Recorde','–']}
  if(id==='xadrez'){return['Vitórias',String(store.get('xadrezV',0))]}
  if(id==='deslize'){const b=store.get('deslize4',null);return['4×4',b?b.m+' jog.':'–']}
  if(id==='minado'){const b=store.get('minadof',0);return['Fácil',b?mmss(b):'–']}
  if(id==='dobra'){return['Recorde',String(store.get('dobraBest',0))]}
+ if(id==='cobrinha')return['Normal',String(store.get('cobra1',0))];
+ if(id==='paciencia'){const b=store.get('pacB1',0);return['Virar 1',b?mmss(b):'–']}
+ if(id==='palpite'){const s=store.get('palpiteSt',null);return['Sequência',s?String(s.seq):'0']}
+ if(id==='velha'){const s=store.get('velhaPl',{x:0,o:0});return['Placar',s.x+' × '+s.o]}
+ if(id==='ligue4'){const s=store.get('liguePl',{a:0,b:0});return['Placar',s.a+' × '+s.b]}
+ if(id==='pizzaria')return['Moedas',String(store.get('pizzaMoedas',0))];
+ if(id==='truco'){const t=store.get('truco',null);return['Partidas',t&&t.w?t.w[0]+' × '+t.w[1]:'0 × 0']}
  const b=store.get('sudokuf',0);return['Fácil',b?mmss(b):'–']}
 const cross=(x,y)=>`<svg class="x" style="${x}:8px;${y}:8px" viewBox="0 0 14 14"><path d="M7 0v14M0 7h14" stroke="#1f1d1d" stroke-width="1.5"/><circle cx="7" cy="7" r="3.5" fill="none" stroke="#1f1d1d" stroke-width="1.5"/></svg>`;
 function renderMenu(){$('#carts').innerHTML=GAMES.map((g,i)=>{const[bl,bv]=bestText(g.id);return `<a class="cart" href="#${g.id}" style="--c:${g.c}"><div class="hd"><span>Nº 0${i+1} / OFP-${(4711+i*137)}</span>${barcode(i+3)}</div><div class="art">${ART[g.id]}${cross('left','top')}${cross('right','bottom')}</div><h3>${g.n}</h3><p>${g.d}</p><div class="ft"><span>${bl}</span><b>${bv}</b></div></a>`}).join('')}
@@ -245,34 +484,45 @@ function renderMenu(){$('#carts').innerHTML=GAMES.map((g,i)=>{const[bl,bv]=bestT
 {
 const cv=$('#pcv'),ctx=cv.getContext('2d'),wrap=$('#pwrap'),hud=$('#phud'),ov=$('#pov'),pb=$('#pbest');
 const N=50,MEL=[330,330,349,392,392,349,330,294,262,262,294,330,330,294,294,330,330,349,392,392,349,330,294,262,262,294,330,294,262,262,294,294,330,262,294,330,349,330,262,294,330,349,330,294,262,294,196];
-let W=0,H=0,dpr=1,mode='cls',rows=[],c=0,s=0,spd=0,on=false,dead=false,t0=0,lost=null,raf=0,note=0,act=false;
+let NC=store.get('pianoCols',4),W=0,H=0,dpr=1,mode='cls',rows=[],c=0,s=0,spd=0,on=false,dead=false,t0=0,lost=null,raf=0,note=0,act=false;
 const pRO=new ResizeObserver(()=>{const r=wrap.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw()});pRO.observe(wrap);
-function more(n){let p=rows.length?rows[rows.length-1]:-1;for(let i=0;i<n;i++){let k;do k=Math.random()*4|0;while(k===p&&Math.random()<.6);rows.push(k);p=k}}
-function showBest(){const b1=store.get('pianoCls',0),b2=store.get('pianoArc',0);pb.textContent=`Recorde clássico: ${b1?(b1/1000).toFixed(2)+'s':'–'} · Arcade: ${b2||'–'}`}
-function reset(){rows=[];more(mode==='cls'?N:40);c=0;s=0;spd=2.4;on=false;dead=false;lost=null;note=0;ov.classList.remove('on');hud.textContent=mode==='cls'?'0.00s':'0';showBest();draw()}
+function more(n){let p=rows.length?rows[rows.length-1]:-1;for(let i=0;i<n;i++){let k;do k=Math.random()*NC|0;while(k===p&&Math.random()<.6);rows.push(k);p=k}}
+const KS=()=>NC===4?'':String(NC);
+function showBest(){const b1=store.get('pianoCls'+KS(),0),b2=store.get('pianoArc'+KS(),0);pb.textContent=`Recordes com ${NC} teclas · clássico: ${b1?(b1/1000).toFixed(3)+'s':'–'} · arcade: ${b2||'–'}`}
+function reset(){rows=[];more(mode==='cls'?N:40);c=0;s=0;spd=2.4;on=false;dead=false;lost=null;note=0;ov.classList.remove('on');hud.textContent=mode==='cls'?'0.000s':'0';showBest();draw()}
 function end(win){dead=true;const t=performance.now()-t0;
- if(mode==='cls'&&win){const b=store.get('pianoCls',0),rec=!b||t<b;if(rec)store.set('pianoCls',Math.round(t));hud.textContent=(t/1000).toFixed(2)+'s';setTimeout(()=>overlay(ov,rec?'Novo recorde!':'Pronto!',`50 teclas em ${(t/1000).toFixed(2)}s`,'Jogar de novo',reset),350);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110))}
- else{beep(110,.5,'sawtooth',.18);let txt;if(mode==='arc'){const b=store.get('pianoArc',0);if(c>b)store.set('pianoArc',c);txt=`${c} teclas`+(c>b?' · novo recorde!':'')}else txt=`Você fez ${c} de 50`;setTimeout(()=>overlay(ov,'Errou!',txt,'Tentar de novo',reset),700)}
+ if(mode==='cls'&&win){const b=store.get('pianoCls'+KS(),0),rec=!b||t<b;if(rec)store.set('pianoCls'+KS(),Math.round(t));hud.textContent=(t/1000).toFixed(3)+'s';setTimeout(()=>overlay(ov,rec?'Novo recorde!':'Pronto!',`50 teclas em ${(t/1000).toFixed(3)}s (${NC} colunas)`,'Jogar de novo',reset),350);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110))}
+ else{beep(110,.5,'sawtooth',.18);let txt;if(mode==='arc'){const b=store.get('pianoArc'+KS(),0);if(c>b)store.set('pianoArc'+KS(),c);txt=`${c} teclas`+(c>b?' · novo recorde!':'')}else txt=`Você fez ${c} de 50`;setTimeout(()=>overlay(ov,'Errou!',txt,'Tentar de novo',reset),700)}
  showBest()}
-cv.addEventListener('pointerdown',e=>{if(dead||!W)return;e.preventDefault();const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,rh=H/4,col=Math.min(3,Math.max(0,x/(W/4)|0)),k=Math.floor(s+(H-y)/rh);
+cv.addEventListener('pointerdown',e=>{if(dead||!W)return;e.preventDefault();const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,rh=H/4,col=Math.min(NC-1,Math.max(0,x/(W/NC)|0)),k=Math.floor(s+(H-y)/rh);
  if(k<c||k>=rows.length)return;
  if(col===rows[k]){if(k!==c)return;if(!on){on=true;t0=performance.now()}beep(MEL[note++%MEL.length]*2,.4,'triangle',.2);c++;
   if(mode==='arc'){spd=Math.min(9.5,2.4+c*.05);if(rows.length-c<12)more(30);hud.textContent=c}else if(c===N)end(true)}
  else{lost={k,col};end(false)}});
-function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);const rh=H/4,cw=W/4;ctx.fillStyle='#e8d8c9';ctx.fillRect(0,0,W,H);
+function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);const rh=H/4,cw=W/NC;ctx.fillStyle='#e8d8c9';ctx.fillRect(0,0,W,H);
  const k0=Math.floor(s)-1;for(let k=k0;k<k0+7;k++){if(k<0)continue;const y=H-(k-s+1)*rh;
   if(k<rows.length){ctx.fillStyle=k<c?'#4b607f':'#1f1d1d';ctx.fillRect(rows[k]*cw+1,y+1,cw-2,rh-2);
-   if(k===0&&!on&&!dead){ctx.fillStyle='#a6f01c';ctx.font='700 15px Space Mono, monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('COMEÇAR',rows[0]*cw+cw/2,y+rh/2)}}
+   if(k===0&&!on&&!dead){ctx.fillStyle='#a6f01c';ctx.font=`700 ${NC>5?12:NC>4?13:15}px Space Mono, monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('COMEÇAR',rows[0]*cw+cw/2,y+rh/2)}}
   else if(k===rows.length&&mode==='cls'){ctx.fillStyle='#a6f01c';ctx.fillRect(0,y+rh-10,W,10)}
   if(lost&&lost.k===k){ctx.fillStyle='#f3701e';ctx.fillRect(lost.col*cw+1,y+1,cw-2,rh-2)}
   ctx.fillStyle='rgba(31,29,29,.25)';ctx.fillRect(0,y+rh-1,W,1)}
- ctx.fillStyle='rgba(31,29,29,.3)';for(let i=1;i<4;i++)ctx.fillRect(i*cw-.5,0,1,H)}
+ ctx.fillStyle='rgba(31,29,29,.3)';for(let i=1;i<NC;i++)ctx.fillRect(i*cw-.5,0,1,H)}
 function loop(){let last=performance.now();const f=t=>{if(!act)return;const dt=Math.min(.05,(t-last)/1000);last=t;
  if(!dead){if(mode==='cls')s+=(c-s)*Math.min(1,dt*22);else if(on){s+=spd*dt;if(s-c>1){lost={k:c,col:rows[c]};s=c-1.2;end(false)}}
-  if(on&&!dead&&mode==='cls')hud.textContent=((t-t0)/1000).toFixed(2)+'s'}
+  if(on&&!dead&&mode==='cls')hud.textContent=((t-t0)/1000).toFixed(3)+'s'}
  draw();raf=requestAnimationFrame(f)};cancelAnimationFrame(raf);raf=requestAnimationFrame(f)}
 seg($('#pmode'),'m',m=>{mode=m;reset()});
-G.teclas={enter(){act=true;if(!rows.length)reset();loop()},leave(){act=false;cancelAnimationFrame(raf);if(on&&!dead){reset()}}};
+let noZoom=store.get('pianoNoZoom',true),zOn=false,lastTE=0;const vp=$('#vp'),VP0=vp.getAttribute('content');
+const stopEv=e=>{if(zOn)e.preventDefault()};
+const stopMulti=e=>{if(zOn&&e.touches&&e.touches.length>1)e.preventDefault()};
+const stopDbl=e=>{if(!zOn)return;const t=Date.now();if(t-lastTE<350)e.preventDefault();lastTE=t};
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(n=>document.addEventListener(n,stopEv,{passive:false}));
+document.addEventListener('touchmove',stopMulti,{passive:false});document.addEventListener('touchend',stopDbl,{passive:false});
+function zoomLock(on){zOn=on;document.body.classList.toggle('nozoom',on);vp.setAttribute('content',on?VP0+',maximum-scale=1,user-scalable=no':VP0)}
+function drawZoom(){const b=$('#pzoom');b.textContent='Bloquear zoom: '+(noZoom?'sim':'não');b.classList.toggle('on',noZoom)}
+$('#pzoom').addEventListener('click',()=>{noZoom=!noZoom;store.set('pianoNoZoom',noZoom);drawZoom();zoomLock(noZoom)});drawZoom();
+setSeg($('#pcols'),'n',NC);seg($('#pcols'),'n',n=>{NC=+n;store.set('pianoCols',NC);reset()});
+G.teclas={enter(){act=true;zoomLock(noZoom);if(!rows.length)reset();loop()},leave(){act=false;zoomLock(false);cancelAnimationFrame(raf);if(on&&!dead){reset()}}};
 }
 
 /* ---------- XADREZ (motor) ---------- */
@@ -322,7 +572,18 @@ return{start,gen,make,legal,inCheck,best,onlyKings,isW}})();
 
 /* ---------- XADREZ (tela) ---------- */
 {
-const bd=$('#xbd'),msg=$('#xmsg'),GL={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+const PX={P:['....bb....','...baac...','...baac...','....ac....','...baac...','..baaaac..','...baac...','...baac...','..baaaac..','.baaaaaac.','.cccccccc.'],
+R:['.bb.bb.bb.','.baaaaaac.','..baaaac..','..baaaac..','..baaaac..','..baaaac..','..baaaac..','..baaaac..','.baaaaaac.','baaaaaaaac','cccccccccc'],
+N:['....bb....','...baaa...','..baaaaa..','.baaacaaa.','baaaaaaaac','bac.baaaac','....baaaac','...baaaaac','..baaaaac.','..baaaaac.','.baaaaaaac','.cccccccc.'],
+B:['....bc....','...baac...','..baaaac..','..ba.aac..','..baa.ac..','..baaaac..','...baac...','...baac...','..baaaac..','.baaaaaac.','.cccccccc.'],
+Q:['b...bb...b','ba.baac.ac','baabaacbac','.baaaaaac.','..baaaac..','...baac...','...baac...','..baaaac..','.baaaaaac.','baaaaaaaac','cccccccccc'],
+K:['....bc....','...bbacc..','....bc....','..baaaac..','.baaaaaac.','..baaaac..','...baac...','...baac...','..baaaac..','.baaaaaac.','baaaaaaaac','cccccccccc']};
+const PAL={w:{a:'#4a6fe0',b:'#b3c9ff',c:'#22307f'},b:{a:'#f0592a',b:'#f7c933',c:'#a72b1b'}},SC={};
+function SPR(p){if(SC[p])return SC[p];const m=PX[p.toUpperCase()],pal=PAL[CH.isW(p)?'w':'b'],o=12-m.length;let r='';
+ m.forEach((row,y)=>{let x=0;while(x<10){const ch=row[x]||'.';if(ch==='.'){x++;continue}let e=x;while(e<10&&row[e]===ch)e++;r+=`<rect x="${x+1}" y="${y+o}" width="${e-x}" height="1.02" fill="${pal[ch]}"/>`;x=e}});
+ return SC[p]=`<svg viewBox="0 0 12 12" aria-hidden="true">${r}</svg>`}
+const bd=$('#xbd'),msg=$('#xmsg');let p3=store.get('xadrez3d',false);bd.classList.toggle('p3',p3);
+
 let S,hist=[],sel=-1,tg=[],lastM=null,lv=store.get('xadrezLv',2),over=false,busy=false;
 setSeg($('#xmode'),'m',lv);
 const cpu=()=>lv>0;
@@ -331,7 +592,7 @@ function render(){const chk=CH.inCheck(S)?S.b.indexOf(S.t==='w'?'K':'k'):-1;let 
  for(let i=0;i<64;i++){const r=i>>3,c=i&7,p=S.b[i],t=tg.find(m=>m.t===i);let cl='sq'+((r+c)%2?' d':'');
   if(lastM&&(lastM.f===i||lastM.t===i))cl+=' lm';if(i===sel)cl+=' sel';if(i===chk)cl+=' chk';if(t)cl+=' t'+(p||t.ep?' cap':'');
   const lb=(c===0?8-r:'')+(r===7?'abcdefgh'[c]:'');
-  h+=`<button class="${cl}" data-i="${i}" aria-label="${'abcdefgh'[c]}${8-r}">${p?`<span class="${CH.isW(p)?'pw':'pk'}">${GL[p.toUpperCase()]}︎</span>`:''}${lb?`<span class="lb">${lb}</span>`:''}</button>`}
+  h+=`<button class="${cl}" data-i="${i}" aria-label="${'abcdefgh'[c]}${8-r}">${p?SPR(p):''}${lb?`<span class="lb">${lb}</span>`:''}</button>`}
  bd.innerHTML=h;$('#xundo').disabled=!hist.length||busy}
 function doMove(m){hist.push({S,lastM});const cap=S.b[m.t]||m.ep;S=CH.make(S,m);lastM=m;sel=-1;tg=[];beep(cap?220:330,.09,'square',.08);post()}
 function post(fresh){const ms=CH.legal(S),chk=CH.inCheck(S),wt=S.t==='w';
@@ -344,6 +605,7 @@ bd.addEventListener('click',e=>{const q=e.target.closest('.sq');if(!q||over||bus
  if(m){doMove(m);return}const p=S.b[i];if(p&&CH.isW(p)===(S.t==='w')&&sel!==i){sel=i;tg=CH.legal(S).filter(x=>x.f===i)}else{sel=-1;tg=[]}render()});
 $('#xundo').addEventListener('click',()=>{if(busy||!hist.length)return;let h=hist.pop();if(cpu()&&h.S.t==='b'&&hist.length)h=hist.pop();S=h.S;lastM=h.lastM;over=false;sel=-1;tg=[];post(true)});
 $('#xnew').addEventListener('click',newGame);
+const d3=()=>{const b=$('#x3d');b.textContent='Perspectiva: '+(p3?'sim':'não');b.classList.toggle('on',p3)};d3();$('#x3d').addEventListener('click',()=>{p3=!p3;store.set('xadrez3d',p3);bd.classList.toggle('p3',p3);d3()});
 seg($('#xmode'),'m',m=>{lv=+m;store.set('xadrezLv',lv);newGame()});
 G.xadrez={enter(){if(!S)newGame();else render()}};
 }
@@ -469,6 +731,395 @@ seg($('#slv'),'l',v=>{lv=v;store.set('sudokuLv',lv);newG()});
 const sg=store.get('sudokuJogo',null);if(sg&&sg.sol&&sg.sol.length===81){({sol,given,val,notes,err,done}=sg);if(sg.lv)lv=sg.lv;setSeg($('#slv'),'l',lv);clk.reset(sg.ms||0)}
 G.sudoku={enter(){if(!sol)newG();else{render();if(!done&&val.some((v,i)=>!given[i]&&v))clk.start()}},leave(){clk.stop();if(sol)save()},
  key(k){if(/^[1-9]$/.test(k)){put(+k);return true}if(k==='Backspace'||k==='Delete'||k==='0'){$('#sera').click();return true}const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[k];if(mv){sel=sel<0?40:Math.min(80,Math.max(0,sel+mv));render();return true}}};
+}
+
+/* ---------- COBRINHA ---------- */
+{
+const cv=$('#ccv'),ctx=cv.getContext('2d'),ov=$('#cov'),N=17,SP=[175,118,78];
+let sn,dir,q,food,sc,spd=store.get('cobraSpd',1),run=false,dead=false,acc=0,last=0,raf=0,act=false,W=0,dpr=1,paused=false;
+setSeg($('#cspd'),'s',spd);
+const cRO=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();if(!r.width)return;dpr=window.devicePixelRatio||1;W=r.width;cv.width=cv.height=Math.round(W*dpr);draw()});cRO.observe(cv);
+const best=()=>{$('#cbs').textContent=store.get('cobra'+spd,0)};
+function place(){do food={x:Math.random()*N|0,y:Math.random()*N|0};while(sn.some(s=>s.x===food.x&&s.y===food.y))}
+function newG(){sn=[{x:6,y:8},{x:5,y:8},{x:4,y:8}];dir={x:1,y:0};q=[];sc=0;dead=false;run=false;acc=0;place();ov.classList.remove('on');$('#csc').textContent=0;best();draw()}
+function turn(dx,dy){if(dead)return;const l=q.length?q[q.length-1]:dir;if(l.x===-dx&&l.y===-dy)return;if(!(l.x===dx&&l.y===dy)&&q.length<3)q.push({x:dx,y:dy});if(!run){run=true;last=performance.now()}}
+function step(){if(q.length)dir=q.shift();const h={x:sn[0].x+dir.x,y:sn[0].y+dir.y},eat=h.x===food.x&&h.y===food.y,body=eat?sn:sn.slice(0,-1);
+ if(h.x<0||h.y<0||h.x>=N||h.y>=N||body.some(s=>s.x===h.x&&s.y===h.y))return die();
+ sn.unshift(h);if(eat){sc++;$('#csc').textContent=sc;beep(520+sc*6,.07,'square',.07);if(sn.length===N*N)return die(true);place()}else sn.pop()}
+function die(win){dead=true;run=false;const b=store.get('cobra'+spd,0);if(sc>b)store.set('cobra'+spd,sc);best();beep(110,.4,'sawtooth',.15);setTimeout(()=>overlay(ov,win?'Encheu o campo!':'Bateu!',`${sc} ponto${sc===1?'':'s'}`+(sc>b?' · novo recorde!':''),'Jogar de novo',newG),500)}
+function draw(){if(!W||!sn)return;ctx.setTransform(dpr,0,0,dpr,0,0);const c=W/N;ctx.fillStyle='#2a2727';ctx.fillRect(0,0,W,W);ctx.fillStyle='#302c2c';for(let y=0;y<N;y++)for(let x=(y%2);x<N;x+=2)ctx.fillRect(x*c,y*c,c,c);
+ ctx.fillStyle='#f3701e';ctx.fillRect(food.x*c+c*.18,food.y*c+c*.18,c*.64,c*.64);ctx.fillStyle='#a6f01c';ctx.fillRect(food.x*c+c*.42,food.y*c+c*.02,c*.16,c*.2);
+ sn.forEach((s,i)=>{ctx.fillStyle=i?(i%2?'#a6f01c':'#8fd414'):'#e8d8c9';ctx.fillRect(s.x*c+1,s.y*c+1,c-2,c-2)});
+ const h=sn[0];ctx.fillStyle='#1f1d1d';const ex=dir.x?(dir.x>0?.62:.22):.22,ey=dir.y?(dir.y>0?.62:.22):.22;ctx.fillRect(h.x*c+c*ex,h.y*c+c*ey,c*.16,c*.16);ctx.fillRect(h.x*c+c*(dir.y?.62:ex),h.y*c+c*(dir.x?.62:ey),c*.16,c*.16);
+ if(!run&&!dead){ctx.fillStyle='rgba(31,29,29,.7)';ctx.fillRect(0,W/2-22,W,44);ctx.fillStyle='#e8d8c9';ctx.font='700 15px Space Mono, monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(paused?'PAUSADO · TOQUE PARA SEGUIR':'TOQUE NUMA DIREÇÃO',W/2,W/2)}}
+function loop(){last=performance.now();const f=t=>{if(!act)return;if(run&&!dead){acc+=t-last;while(acc>=SP[spd]&&!dead){acc-=SP[spd];step()}}last=t;draw();raf=requestAnimationFrame(f)};cancelAnimationFrame(raf);raf=requestAnimationFrame(f)}
+const D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+$('#cpad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();paused=false;turn(...D[b.dataset.d])});
+let sx=0,sy=0;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+cv.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<18){if(paused&&!dead){paused=false;run=true;last=performance.now()}return}paused=false;Math.abs(dx)>Math.abs(dy)?turn(dx>0?1:-1,0):turn(0,dy>0?1:-1)});
+seg($('#cspd'),'s',v=>{spd=+v;store.set('cobraSpd',spd);newG()});
+G.cobrinha={enter(){act=true;if(!sn)newG();loop()},leave(){act=false;cancelAnimationFrame(raf);if(run&&!dead){run=false;paused=true}},
+ key(k){const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r'}[k];if(m){paused=false;turn(...D[m]);return true}}};
+}
+
+/* ---------- PACIÊNCIA ---------- */
+{
+const SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],red=c=>c.s===1||c.s===2;
+const tab=$('#ktab'),stE=$('#kst'),wsE=$('#kws'),ov=$('#kov'),clk=clock($('#ktm'));
+let K=null,hist=[],dr=store.get('pacDraw',1),auto=0;
+setSeg($('#kdraw'),'n',dr);
+tab.innerHTML=Array.from({length:7},(_,i)=>`<div class="pile" data-t="${i}"></div>`).join('');
+const tE=[...tab.children],fE=[...document.querySelectorAll('#sol [data-f]')];
+const snap=()=>JSON.stringify({T:K.T,F:K.F,S:K.S,W:K.W,mv:K.mv});
+function save(){store.set('pacJogo',{...JSON.parse(snap()),dr,ms:clk.ms(),won:K.won})}
+function best(){const b=store.get('pacB'+dr,0);$('#kbs').textContent=b?mmss(b):'–'}
+function deal(){const d=[];for(let s=0;s<4;s++)for(let r=1;r<14;r++)d.push({s,r,u:false});shuf(d);const T=[];for(let i=0;i<7;i++){T.push([]);for(let j=0;j<=i;j++){const c=d.pop();c.u=j===i;T[i].push(c)}}
+ K={T,F:[[],[],[],[]],S:d,W:[],mv:0,won:false};hist=[];clk.reset();ov.classList.remove('on');render();save()}
+const cardH=(c,cls,top,data)=>`<div class="cd${c.u?'':' bk'}${red(c)?' r':''}${cls||''}" style="top:${top}px" ${data}><span class="cr">${RK[c.r]}<br>${SU[c.s]}&#xFE0E;</span><span class="cs">${SU[c.s]}&#xFE0E;</span></div>`;
+function render(){const cw=tE[0].getBoundingClientRect().width||48,ch=cw*1.4,avail=Math.max(ch*3,innerHeight-330-ch);
+ K.T.forEach((p,i)=>{const down=p.filter(c=>!c.u).length,upN=p.length-down;let od=cw*.16,ou=cw*.36;const need=down*od+Math.max(0,upN-1)*ou;if(need>avail&&upN>1)ou=Math.max(cw*.2,(avail-down*od)/(upN-1));let y=0;
+  tE[i].innerHTML=p.map((c,k)=>{const h=cardH(c,'',y,`data-t="${i}" data-k="${k}"`);y+=c.u?ou:od;return h}).join('');tE[i].style.height=(y-(p.length?(p[p.length-1].u?ou:od):0)+ch)+'px'});
+ K.F.forEach((p,i)=>{fE[i].innerHTML=p.length?cardH(p[p.length-1],'',0,`data-fc="${i}"`):''});
+ stE.innerHTML=K.S.length?`<div class="cd bk" style="top:0;cursor:pointer"></div>`:`<div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:700 22px var(--mono)">↻</div>`;
+ const wv=K.W.slice(dr===3?-3:-1);wsE.innerHTML=wv.map((c,k)=>cardH(c,'',0,k===wv.length-1?'data-w="1"':'').replace('top:0px',`top:0px;left:${k*cw*.22}px`)).join('');
+ $('#kmv').textContent=K.mv;$('#kundo').disabled=!hist.length;best();
+ const done=!K.S.length&&!K.W.length&&K.T.every(p=>p.every(c=>c.u));$('#kauto').hidden=!done||K.won||K.F.every(f=>f.length===13)}
+const canF=(c,f)=>{const p=K.F[f],t=p[p.length-1];return t?t.s===c.s&&t.r===c.r-1:c.r===1};
+const canT=(c,i)=>{const p=K.T[i],t=p[p.length-1];return t?t.u&&red(t)!==red(c)&&t.r===c.r+1:c.r===13};
+function act(fn){hist.push(snap());if(hist.length>150)hist.shift();fn();K.mv++;clk.start();const p=K.T;p.forEach(x=>{if(x.length&&!x[x.length-1].u)x[x.length-1].u=true});render();save();beep(400,.04,'sine',.06);check()}
+function check(){if(K.F.every(f=>f.length===13)&&!K.won){K.won=true;clk.stop();const t=clk.ms(),b=store.get('pacB'+dr,0),rec=!b||t<b;if(rec)store.set('pacB'+dr,t);save();best();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.22),k*100));setTimeout(()=>overlay(ov,rec?'Novo recorde!':'Você venceu!',`${K.mv} jogadas em ${mmss(t)}`,'Novo jogo',deal),400)}}
+function nope(el){if(!el)return;el.classList.remove('no');void el.offsetWidth;el.classList.add('no');beep(160,.06,'square',.05)}
+function fromTab(i,k,el){const p=K.T[i],run=p.slice(k);if(!run[0].u)return nope(el);
+ if(run.length===1)for(let f=0;f<4;f++)if(canF(run[0],f))return act(()=>{K.F[f].push(p.pop())});
+ const order=[...Array(7).keys()].map(x=>(i+1+x)%7).filter(x=>x!==i),ne=order.filter(x=>K.T[x].length),em=order.filter(x=>!K.T[x].length);
+ for(const t of ne.concat(k>0?em:[]))if(canT(run[0],t))return act(()=>{K.T[t].push(...p.splice(k))});nope(el)}
+function fromW(el){const c=K.W[K.W.length-1];if(!c)return;for(let f=0;f<4;f++)if(canF(c,f))return act(()=>{K.F[f].push(K.W.pop())});
+ for(let t=0;t<7;t++)if(K.T[t].length&&canT(c,t))return act(()=>{K.T[t].push(K.W.pop())});for(let t=0;t<7;t++)if(canT(c,t))return act(()=>{K.T[t].push(K.W.pop())});nope(el)}
+function fromF(f,el){const c=K.F[f][K.F[f].length-1];for(let t=0;t<7;t++)if(canT(c,t))return act(()=>{K.T[t].push(K.F[f].pop())});nope(el)}
+function draw(){if(K.S.length)act(()=>{for(let n=0;n<dr&&K.S.length;n++){const c=K.S.pop();c.u=true;K.W.push(c)}});else if(K.W.length)act(()=>{K.S=K.W.reverse().map(c=>({...c,u:false}));K.W=[]})}
+$('#sol').addEventListener('click',e=>{if(!K||K.won||auto)return;const c=e.target.closest('.cd');
+ if(e.target.closest('#kst'))return draw();
+ if(!c)return;if(c.dataset.t!=null)return fromTab(+c.dataset.t,+c.dataset.k,c);if(c.dataset.w)return fromW(c);if(c.dataset.fc!=null)return fromF(+c.dataset.fc,c)});
+$('#kundo').addEventListener('click',()=>{if(!hist.length||auto)return;const h=JSON.parse(hist.pop());Object.assign(K,h);render();save()});
+$('#knew').addEventListener('click',()=>{clearInterval(auto);auto=0;deal()});
+$('#kauto').addEventListener('click',()=>{if(auto)return;auto=setInterval(()=>{let moved=false;for(let i=0;i<7&&!moved;i++){const p=K.T[i];if(!p.length)continue;const c=p[p.length-1];for(let f=0;f<4;f++)if(canF(c,f)){K.F[f].push(p.pop());moved=true;break}}
+ if(!moved){clearInterval(auto);auto=0;return}K.mv++;render();beep(600,.03,'sine',.05);if(K.F.every(f=>f.length===13)){clearInterval(auto);auto=0;check()}},90)});
+seg($('#kdraw'),'n',v=>{dr=+v;store.set('pacDraw',dr);deal()});
+addEventListener('resize',()=>{if(K&&cur==='paciencia')render()});
+const sv=store.get('pacJogo',null);
+G.paciencia={enter(){if(!K){if(sv&&sv.T&&sv.dr===dr&&!sv.won){K={T:sv.T,F:sv.F,S:sv.S,W:sv.W,mv:sv.mv,won:false};clk.reset(sv.ms||0)}else{deal();return}}render();if(K.mv&&!K.won)clk.start()},leave(){clk.stop();if(K)save()}};
+}
+
+/* ---------- PALPITE ---------- */
+{
+const strip=w=>w.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const DIC=new Map();WORDS_DIC.split(' ').forEach(w=>DIC.set(strip(w),w));
+const wg=$('#wg'),kbE=$('#wkb'),ov=$('#wov'),msg=$('#wmsg');
+let ans='',rows=[],curW='',done=false,keyS={};
+wg.innerHTML=Array.from({length:6},()=>`<div class="wr">${'<div class="wt"></div>'.repeat(5)}</div>`).join('');
+const R=[...wg.children];
+kbE.innerHTML=['qwertyuiop','asdfghjkl','<zxcvbnm>'].map(r=>`<div class="kr">${[...r].map(ch=>ch==='<'?'<button class="w" data-k="Backspace">Apagar</button>':ch==='>'?'<button class="w" data-k="Enter">Enviar</button>':`<button data-k="${ch}">${ch}</button>`).join('')}</div>`).join('');
+function score(g,a){const s=[0,0,0,0,0],left={};for(let i=0;i<5;i++){if(g[i]===a[i])s[i]=2;else left[a[i]]=(left[a[i]]||0)+1}for(let i=0;i<5;i++)if(s[i]!==2&&left[g[i]]){s[i]=1;left[g[i]]--}return s}
+function stats(){const s=store.get('palpiteSt',{j:0,v:0,seq:0,max:0});$('#wst').textContent=`Jogos ${s.j} · vitórias ${s.j?Math.round(s.v/s.j*100):0}% · sequência ${s.seq} (máx. ${s.max})`;return s}
+function render(){R.forEach((r,i)=>{const t=[...r.children],g=rows[i];t.forEach((el,k)=>{el.className='wt';if(g){el.textContent=g.w[k];el.classList.add('c'+g.s[k])}else if(i===rows.length&&!done){el.textContent=curW[k]||'';if(curW[k])el.classList.add('f');if(k===curW.length)el.classList.add('cur')}else el.textContent=''})});
+ kbE.querySelectorAll('button[data-k]').forEach(b=>{const k=b.dataset.k;b.className=(k.length>1?'w':'')+(keyS[k]!=null?' c'+keyS[k]:'')});stats()}
+function save(){store.set('palpiteJogo',{ans,rows,done})}
+function newG(){const A=WORDS_ANS;let a;do a=A[Math.random()*A.length|0];while(a===ans&&A.length>1);ans=a;rows=[];curW='';done=false;keyS={};ov.classList.remove('on');msg.textContent='Descubra a palavra de 5 letras em 6 tentativas.';render();save()}
+function rebuildKeys(){keyS={};rows.forEach(g=>[...strip(g.w)].forEach((ch,k)=>{keyS[ch]=Math.max(keyS[ch]??-1,g.s[k])}))}
+function end(win){done=true;const s=store.get('palpiteSt',{j:0,v:0,seq:0,max:0});s.j++;if(win){s.v++;s.seq++;s.max=Math.max(s.max,s.seq)}else s.seq=0;store.set('palpiteSt',s);save();render();
+ if(win)[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*100));else beep(130,.4,'sawtooth',.12);
+ setTimeout(()=>overlay(ov,win?['Genial!','Incrível!','Muito bom!','Boa!','Ufa, foi!','Na última!'][rows.length-1]:'Não foi dessa vez',win?`Acertou em ${rows.length} tentativa${rows.length>1?'s':''}.`:`A palavra era ${ans.toUpperCase()}.`,'Nova palavra',newG),win?900:600)}
+function press(k){if(done)return;
+ if(k==='Backspace'){curW=curW.slice(0,-1);render();return}
+ if(k==='Enter'){const r=R[rows.length];if(curW.length<5){msg.textContent='Faltam letras.';r.classList.remove('no');void r.offsetWidth;r.classList.add('no');return}
+  const w=DIC.get(curW);if(!w){msg.textContent='Essa palavra não está na lista.';r.classList.remove('no');void r.offsetWidth;r.classList.add('no');beep(160,.08,'square',.06);return}
+  const s=score(curW,strip(ans));rows.push({w,s});curW='';rebuildKeys();msg.textContent=' ';beep(440,.06,'sine',.07);render();save();
+  if(s.every(x=>x===2))end(true);else if(rows.length===6)end(false);return}
+ const c=k.toLowerCase();if(/^[a-z]$/.test(c)&&curW.length<5){curW+=c;render()}}
+kbE.addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+$('#wnew').addEventListener('click',newG);
+const sv=store.get('palpiteJogo',null);
+G.palpite={enter(){if(!ans){if(sv&&sv.ans&&!sv.done){ans=sv.ans;rows=sv.rows||[];rebuildKeys();render()}else newG()}else render()},key(k){if(k==='Enter'||k==='Backspace'||/^[a-zA-Z]$/.test(k)){press(k);return true}}};
+}
+
+/* ---------- JOGO DA VELHA ---------- */
+{
+const bd=$('#vbd'),msg=$('#vmsg'),L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const X=`<svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="#f3701e" stroke-width="1.6" stroke-linecap="round"/></svg>`,O=`<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.2" fill="none" stroke="#1e9be8" stroke-width="1.5"/></svg>`;
+let b,turn,over,line,mode=store.get('velhaModo','i'),sc=store.get('velhaPl',{x:0,o:0,e:0}),startX=true,busy=false;
+setSeg($('#vmode'),'m',mode);
+bd.innerHTML=Array.from({length:9},(_,i)=>`<button class="vc" data-i="${i}" aria-label="casa ${i+1}"></button>`).join('');const C=[...bd.children];
+const win=s=>{for(const l of L)if(s[l[0]]&&s[l[0]]===s[l[1]]&&s[l[1]]===s[l[2]])return l;return null};
+function mm(s,p){const w=win(s);if(w)return s[w[0]]==='o'?10:-10;if(s.every(x=>x))return 0;let best=p==='o'?-99:99;for(let i=0;i<9;i++)if(!s[i]){s[i]=p;const v=mm(s,p==='o'?'x':'o');s[i]='';best=p==='o'?Math.max(best,v-(v>0?1:0)):Math.min(best,v+(v<0?1:0))}return best}
+function cpuMove(){const free=b.map((v,i)=>v?-1:i).filter(i=>i>=0);if(mode==='f'&&Math.random()<.55)return free[Math.random()*free.length|0];let bi=free[0],bv=-99;for(const i of shuf(free)){b[i]='o';const v=mm(b,'x');b[i]='';if(v>bv){bv=v;bi=i}}return bi}
+function labels(){const two=mode==='2';$('#vlx').textContent=two?'jogador X':'você (X)';$('#vlo').textContent=two?'jogador O':'celular (O)';$('#vsx').textContent=sc.x;$('#vso').textContent=sc.o;$('#vse').textContent=sc.e}
+function render(pop=-1){C.forEach((c,i)=>{c.innerHTML=b[i]==='x'?X:b[i]==='o'?O:'';c.classList.toggle('w',!!line&&line.includes(i));c.classList.toggle('pop',i===pop)});labels()}
+function status(){if(over)return;msg.textContent=mode==='2'?`Vez do ${turn.toUpperCase()}`:(turn==='x'?'Sua vez':'Pensando…')}
+function newR(){b=Array(9).fill('');over=false;line=null;turn=startX?'x':'o';startX=!startX;render();status();if(mode!=='2'&&turn==='o')later()}
+function later(){busy=true;setTimeout(()=>{busy=false;if(!over)play(cpuMove())},380)}
+function play(i){if(over||b[i])return;b[i]=turn;beep(turn==='x'?520:390,.08,'triangle',.12);const w=win(b);
+ if(w||b.every(x=>x)){over=true;line=w;if(w){sc[turn]++;msg.textContent=mode==='2'?`${turn.toUpperCase()} venceu!`:(turn==='x'?'Você venceu!':'O celular venceu.');if(turn==='x'||mode==='2')[523,659,784].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*100))}else{sc.e++;msg.textContent='Deu velha! Empate.'}store.set('velhaPl',sc);render(i);return}
+ turn=turn==='x'?'o':'x';render(i);status();if(mode!=='2'&&turn==='o')later()}
+bd.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c||busy)return;if(mode!=='2'&&turn!=='x')return;play(+c.dataset.i)});
+$('#vnew').addEventListener('click',()=>{if(!busy)newR()});
+$('#vzero').addEventListener('click',()=>{sc={x:0,o:0,e:0};store.set('velhaPl',sc);labels()});
+seg($('#vmode'),'m',m=>{mode=m;store.set('velhaModo',m);sc={x:0,o:0,e:0};store.set('velhaPl',sc);startX=true;newR()});
+G.velha={enter(){if(!b)newR();else render()}};
+}
+
+/* ---------- LIGUE 4 ---------- */
+{
+const bd=$('#lbd'),ov=$('#lov'),msg=$('#lmsg'),CO=7,RO=6;
+let g,turn,over,hist=[],lv=store.get('ligueNv',4),sc=store.get('liguePl',{a:0,b:0}),busy=false,wl=[],last=-1,first='a';
+setSeg($('#lmode'),'m',lv);
+bd.innerHTML=Array.from({length:42},(_,i)=>`<button class="l4" data-c="${i%7}" aria-label="coluna ${i%7+1}"><i></i></button>`).join('');const C=[...bd.children];
+const drop=(s,c)=>{for(let r=RO-1;r>=0;r--)if(!s[r*CO+c])return r;return -1};
+function winAt(s,i){const p=s[i],r=i/CO|0,c=i%CO;for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const cells=[i];for(const d of[1,-1]){let rr=r+dr*d,cc=c+dc*d;while(rr>=0&&rr<RO&&cc>=0&&cc<CO&&s[rr*CO+cc]===p){cells.push(rr*CO+cc);rr+=dr*d;cc+=dc*d}}if(cells.length>=4)return cells}return null}
+function evalW(s){let sc=0;const P='b',Q='a';for(let r=0;r<RO;r++)if(s[r*CO+3]===P)sc+=3;else if(s[r*CO+3]===Q)sc-=3;
+ const win4=(a)=>{let p=0,q=0;for(const i of a){if(s[i]===P)p++;else if(s[i]===Q)q++}if(p&&q)return 0;if(p===3)return 5;if(p===2)return 2;if(q===3)return -6;if(q===2)return -2;return 0};
+ for(let r=0;r<RO;r++)for(let c=0;c<CO;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const er=r+dr*3,ec=c+dc*3;if(er<0||er>=RO||ec<0||ec>=CO)continue;sc+=win4([0,1,2,3].map(k=>(r+dr*k)*CO+c+dc*k))}return sc}
+const ORD=[3,2,4,1,5,0,6];
+function nega(s,d,a,b2,p){const q=p==='b'?'a':'b';let any=false;
+ for(const c of ORD){const r=drop(s,c);if(r<0)continue;any=true;const i=r*CO+c;s[i]=p;if(winAt(s,i)){s[i]='';return 1000+d}s[i]=''}
+ if(!any)return 0;if(d===0)return(p==='b'?1:-1)*evalW(s);
+ for(const c of ORD){const r=drop(s,c);if(r<0)continue;const i=r*CO+c;s[i]=p;const v=-nega(s,d-1,-b2,-a,q);s[i]='';if(v>a){a=v;if(a>=b2)break}}return a}
+function cpu(){const s=g.slice();let bc=3,bv=-Infinity;for(const c of ORD){const r=drop(s,c);if(r<0)continue;const i=r*CO+c;s[i]='b';let v=winAt(s,i)?100000:-nega(s,lv-1,-Infinity,Infinity,'a');s[i]='';if(lv===2)v+=Math.random()*6;if(v>bv){bv=v;bc=c}}return bc}
+const two=()=>lv===0;
+function labels(){$('#lla').textContent=two()?'laranja':'você';$('#llb').textContent=two()?'azul':'celular';$('#lsa').textContent=sc.a;$('#lsb').textContent=sc.b}
+function render(anim=-1){C.forEach((el,i)=>{const i2=el.firstChild;i2.className=g[i]||'';if(i===anim){i2.classList.add('drop');i2.style.setProperty('--r',i/CO|0)}el.classList.toggle('w',wl.includes(i))});labels();$('#lundo').disabled=!hist.length||busy||over;
+ if(!over)msg.textContent=two()?`Vez do ${turn==='a'?'laranja':'azul'}`:(turn==='a'?'Sua vez (laranja)':'Pensando…')}
+function newG(){g=Array(42).fill('');hist=[];over=false;wl=[];turn=first;first=first==='a'?'b':'a';ov.classList.remove('on');render();if(!two()&&turn==='b')later()}
+function later(){busy=true;render();setTimeout(()=>{const c=cpu();busy=false;play(c)},60)}
+function play(c){if(over)return;const r=drop(g,c);if(r<0)return;hist.push({g:g.slice(),turn});const i=r*CO+c;g[i]=turn;beep(turn==='a'?330:262,.08,'triangle',.12);last=i;const w=winAt(g,i);
+ if(w||g.every(x=>x)){over=true;wl=w||[];if(w){sc[turn]++;store.set('liguePl',sc)}const t=w?(two()?`${turn==='a'?'Laranja':'Azul'} venceu!`:turn==='a'?'Você venceu!':'O celular venceu.'):'Empate!';msg.textContent=t;render(i);if(w&&(turn==='a'||two()))[523,659,784].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*100));setTimeout(()=>overlay(ov,t,`Placar: ${sc.a} × ${sc.b}`,'Nova partida',newG),1100);return}
+ turn=turn==='a'?'b':'a';render(i);if(!two()&&turn==='b')later()}
+bd.addEventListener('click',e=>{const el=e.target.closest('.l4');if(!el||busy||over)return;if(!two()&&turn!=='a')return;play(+el.dataset.c)});
+$('#lundo').addEventListener('click',()=>{if(busy||over||!hist.length)return;let h=hist.pop();if(!two()&&h.turn==='b'&&hist.length)h=hist.pop();g=h.g;turn=h.turn;wl=[];render()});
+$('#lnew').addEventListener('click',()=>{if(!busy)newG()});
+seg($('#lmode'),'m',m=>{lv=+m;store.set('ligueNv',lv);sc={a:0,b:0};store.set('liguePl',sc);first='a';newG()});
+G.ligue4={enter(){if(!g)newG();else render()},key(k){if(/^[1-7]$/.test(k)&&!busy&&!over&&(two()||turn==='a')){play(+k-1);return true}}};
+}
+
+/* ---------- PIZZARIA ---------- */
+{
+const TP=[
+ {id:'cal',n:'calabresa',pl:'calabresas',svg:'<circle r="9" fill="#b5352a"/><circle r="9" fill="none" stroke="#7a1f18" stroke-width="2"/><circle cx="-3" cy="-2" r="1.6" fill="#f0c7a8"/><circle cx="3" cy="2" r="1.4" fill="#f0c7a8"/><circle cx="2" cy="-4" r="1.1" fill="#f0c7a8"/>'},
+ {id:'ceb',n:'cebola',pl:'cebolas',svg:'<path d="M-9 0a9 9 0 0 1 18 0" fill="none" stroke="#c690d8" stroke-width="3"/><path d="M-5 0a5 5 0 0 1 10 0" fill="none" stroke="#e8c9f0" stroke-width="2"/>'},
+ {id:'tom',n:'tomate',pl:'tomates',svg:'<circle r="9" fill="#e5402f"/><circle r="5.5" fill="#f37a5a"/><circle cx="-2" cy="-1" r="1" fill="#ffe08a"/><circle cx="2" cy="1.5" r="1" fill="#ffe08a"/>'},
+ {id:'azt',n:'azeitona',pl:'azeitonas',svg:'<circle r="6.5" fill="#1f1d1d"/><circle r="2.6" fill="#5a4a3a"/>'},
+ {id:'pim',n:'pimentão',pl:'pimentões',svg:'<path d="M-9 4q9-14 18 0" fill="none" stroke="#3da535" stroke-width="3.5" stroke-linecap="round"/>'},
+ {id:'cog',n:'cogumelo',pl:'cogumelos',svg:'<path d="M-8 1a8 7 0 0 1 16 0z" fill="#e8d2b0" stroke="#9c7b55" stroke-width="1.2"/><rect x="-3" y="1" width="6" height="7" rx="1.5" fill="#f3e6cf" stroke="#9c7b55" stroke-width="1.2"/>'},
+ {id:'bac',n:'bacon',pl:'bacons',svg:'<rect x="-10" y="-4" width="20" height="8" rx="3" fill="#c4553f"/><path d="M-9 0h18" stroke="#f3c7b3" stroke-width="2"/>'},
+ {id:'man',n:'manjericão',pl:'manjericões',svg:'<path d="M0 -9q9 9 0 18q-9-9 0-18z" fill="#2f8f3a"/><path d="M0-7v14" stroke="#7fd07f" stroke-width="1"/>'},
+ {id:'pre',n:'presunto',pl:'presuntos',svg:'<rect x="-9" y="-7" width="18" height="14" rx="4" fill="#ee9b9b"/><rect x="-6" y="-4" width="12" height="8" rx="3" fill="#f7c4c4"/>'},
+ {id:'fra',n:'frango',pl:'frangos',lock:'fra',svg:'<path d="M-8 3q4-9 8-3t8-3" stroke="#e2b877" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-6-3q5-4 10 0" stroke="#f1d39e" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ {id:'cat',n:'catupiry',pl:'catupirys',lock:'cat',svg:'<path d="M-9 0q0-8 9-7q9 0 8 7q0 7-9 6q-8 0-8-6z" fill="#fffaf0" stroke="#e2d6bb" stroke-width="1.5"/>'},
+ {id:'mil',n:'milho',pl:'milhos',lock:'mil',svg:'<circle cx="-4" cy="0" r="3.4" fill="#ffd23f"/><circle cx="3" cy="-3.5" r="3.4" fill="#ffd23f"/><circle cx="3" cy="4" r="3.4" fill="#ffd23f"/>'},
+ {id:'ovo',n:'ovo',pl:'ovos',lock:'ovo',svg:'<ellipse rx="9.5" ry="7.5" fill="#fff"/><circle r="4" fill="#ffc21a"/>'},
+ {id:'pal',n:'palmito',pl:'palmitos',lock:'pal',svg:'<circle r="7.5" fill="#f3ecd2" stroke="#d8cfa8" stroke-width="2"/><circle r="2.6" fill="#e3d9b5"/>'},
+ {id:'ban',n:'banana',pl:'bananas',lock:'doce',sw:1,svg:'<circle r="7.5" fill="#fff1a8" stroke="#e8d070" stroke-width="1.5"/><circle r="1.3" fill="#8a6a2a"/>'},
+ {id:'mor',n:'morango',pl:'morangos',lock:'doce',sw:1,svg:'<path d="M0 9q-9-5-8-12q8-3 16 0q1 7-8 12z" fill="#e0263b"/><path d="M-5-4h10" stroke="#2f8f3a" stroke-width="2.5"/><circle cx="-2" cy="1" r=".9" fill="#ffe08a"/><circle cx="2.5" cy="3" r=".9" fill="#ffe08a"/>'},
+ {id:'gra',n:'granulado',pl:'granulados',lock:'doce',sw:1,svg:'<g fill="#4a230f"><rect x="-7" y="-4" width="5" height="2" rx="1" transform="rotate(25)"/><rect x="1" y="-6" width="5" height="2" rx="1" transform="rotate(-30)"/><rect x="-2" y="2" width="5" height="2" rx="1" transform="rotate(60)"/><rect x="3" y="3" width="5" height="2" rx="1"/></g>'},
+ {id:'can',n:'canela',pl:'canelas',lock:'doce',sw:1,svg:'<g fill="#a0612e"><circle cx="-4" cy="-2" r="1.7"/><circle cx="2" cy="-4" r="1.4"/><circle cx="4" cy="2" r="1.7"/><circle cx="-2" cy="4" r="1.4"/><circle cx="0" cy="0" r="1.2"/></g>'}];
+const T=id=>TP.find(x=>x.id===id);
+const SHOP=[
+ {id:'forno',n:'Forno com termômetro',d:'A faixa certa do forno fica maior.',p:80},
+ {id:'cortador',n:'Cortador automático',d:'Corta no número de pedaços do pedido com um toque.',p:60},
+ {id:'paciencia',n:'Rádio na pizzaria',d:'Os clientes esperam 35% mais.',p:70},
+ {id:'borda',n:'Borda recheada',d:'Libera a borda recheada (vale moedas extras).',p:50},
+ {id:'doce',n:'Pizzas doces',d:'Chocolate, banana, morango, granulado e canela.',p:90},
+ {id:'fra',n:'Frango',d:'Ingrediente novo.',p:40},{id:'cat',n:'Catupiry',d:'Ingrediente novo.',p:40},{id:'mil',n:'Milho',d:'Ingrediente novo.',p:30},{id:'ovo',n:'Ovo',d:'Ingrediente novo.',p:30},{id:'pal',n:'Palmito',d:'Ingrediente novo.',p:30}];
+const REC=[
+ {n:'Margherita',b:'molho',t:{tom:5,man:4}},
+ {n:'Calabresa',b:'molho',t:{cal:8,ceb:4}},
+ {n:'Vegetariana',b:'molho',t:{pim:4,cog:4,tom:3,azt:4}},
+ {n:'Portuguesa',b:'molho',t:{pre:4,ovo:3,ceb:3,azt:5}},
+ {n:'Frango com Catupiry',b:'molho',t:{fra:6,cat:5}},
+ {n:'Moda da Casa',b:'molho',t:{bac:5,mil:6,cog:3}},
+ {n:'Palmito',b:'molho',t:{pal:6,azt:4}},
+ {n:'Chocolate com Morango',b:'choc',t:{mor:7}},
+ {n:'Banana com Canela',b:'choc',t:{ban:7,can:5}},
+ {n:'Brigadeiro',b:'choc',t:{gra:10}}];
+const NAMES=['Dona Cida','Seu Zé','Marina','Tião','Bia','Rafa','Dona Lurdes','Juninho','Paulo','Carla','Vó Nena','Duda','Gustavo','Lia','Seu Tonho','Fernanda','Neide','Caio','Jéssica','Seu Lauro'];
+const FACE=['#f1c27d','#c68642','#8d5524','#e0ac69','#ffdbac'],HAIR=['#2b1d14','#5a3a22','#d9a441','#1f1d1d','#9a4b2f','#c4c4c4'],SHIRT=['#f3701e','#4b607f','#a6f01c','#c49cf2','#f08ad8','#5fd3f3'];
+const R=n=>Math.random()*n|0,pick=a=>a[R(a.length)];
+let co=store.get('pizzaMoedas',0),nOr=store.get('pizzaPedidos',0),stars=store.get('pizzaEstrelas',0),own=store.get('pizzaLoja',{});
+let D=store.get('pizzaDia',null);if(!D||!D.day)D={day:1,served:0,earn:0,st:0,stN:0,left:0,best:null};
+let Q=[],ai=0,pz,sel='sauce',step='montar',raf=0,bakeV=0,tick=0,act=false,lastSpawn=0,lastT=0,modal=false,result=null,cid=0,summary=false;
+const svgE=$('#zpz'),ovE=$('#zov'),actE=$('#zact'),bins=$('#zbins'),qE=$('#zq'),mod=$('#zmod');
+const has=k=>!k||!!own[k];
+const avail=sw=>TP.filter(t=>!!t.sw===!!sw&&has(t.lock));
+const recs=()=>REC.filter(r=>Object.keys(r.t).every(k=>has(T(k).lock)));
+function saveAll(){store.set('pizzaMoedas',co);store.set('pizzaPedidos',nOr);store.set('pizzaEstrelas',stars);store.set('pizzaLoja',own);store.set('pizzaDia',D)}
+function stats(){$('#zco').textContent=co;$('#zdia').textContent=`${D.day} · ${Math.min(10,D.served)}/10`;$('#zst').textContent=nOr?(stars/nOr).toFixed(1):'–'}
+function faceSvg(){const f=pick(FACE),h=pick(HAIR),px=(x,y,w,hh,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/>`;
+ return px(3,2,10,4,h)+px(3,5,10,9,f)+px(2,4,2,6,h)+px(12,4,2,6,h)+px(5,8,2,2,'#1f1d1d')+px(9,8,2,2,'#1f1d1d')+px(6,11,4,1,'#9a3b2f')+px(3,14,10,2,pick(SHIRT))}
+/* --- pedidos --- */
+function mkOrder(){const d=D.day,o={sl:pick([4,6,8]),bake:Math.random()<.15?'bem':'normal',borda:has('borda')&&Math.random()<.28,kind:'texto',half:false,h:[{},{}],b:'molho'};
+ const rs=recs(),roll=Math.random();
+ if(rs.length&&d>=2&&roll<.3){const r=pick(rs);o.kind='nome';o.name=r.n;o.b=r.b;o.h=[{...r.t},{}]}
+ else if(d>=2&&roll<.55){o.kind='desenho';const tops=shuf(avail(false).slice()).slice(0,2+(d>=4&&Math.random()<.5?1:0));o.half=true;o.pic=[];
+  tops.forEach((t,i)=>{const side=i===2?R(2):i;const n=2+R(3);for(let k=0;k<n;k++){let x,y;do{x=(side?1:-1)*(12+R(62));y=R(140)-70}while(Math.hypot(x,y)>76);o.pic.push({t:t.id,x,y,r:R(360)});o.h[side][t.id]=(o.h[side][t.id]||0)+1}})}
+ else{const sweet=has('doce')&&Math.random()<.18;if(sweet)o.b='choc';else if(d>=3&&Math.random()<.1)o.b='sem';
+  const pool=shuf(avail(sweet).slice()),lvl=Math.min(5,1+Math.floor(d/2));
+  if(!sweet&&Math.random()<.06){}else if(!sweet&&d>=2&&Math.random()<.4){o.half=true;o.h[0][pool[0].id]=2+R(lvl+1);o.h[1][pool[1].id]=2+R(lvl+1);if(lvl>=3&&Math.random()<.4)o.h[0][pool[2].id]=2+R(3)}
+  else{const k=1+(lvl>=2&&Math.random()<.55?1:0);for(let i=0;i<k;i++)o.h[0][pool[i].id]=2+R(lvl*2+2)}}
+ return o}
+function list(m){const p=Object.entries(m).map(([t,c])=>`${c} ${c===1?T(t).n:T(t).pl}`);return p.length>1?p.slice(0,-1).join(', ')+' e '+p[p.length-1]:p[0]}
+function say(o){let s='';
+ if(o.kind==='nome')s=`Uma pizza ${o.name}`;
+ else if(o.kind==='desenho')s='Quero igual a esta';
+ else{if(o.b==='sem')s='Sem molho, por favor. ';if(o.b==='choc')s+=Object.keys(o.h[0]).length?`Uma pizza doce de chocolate com ${list(o.h[0])}`:'Uma pizza só de chocolate';
+  else if(o.half)s+=`Metade com ${list(o.h[0])}, metade com ${list(o.h[1])}`;else if(!Object.keys(o.h[0]).length)s+='Só queijo, sem nada em cima';else s+=`Uma pizza com ${list(o.h[0])}`}
+ if(o.borda)s+=', com borda recheada';s+=`, cortada em ${o.sl} pedaços`;if(o.bake==='bem')s+=', bem passada';return s+'.'}
+function spawn(){const o=mkOrder(),cx=(o.kind==='nome'?1.1:1)*(1+Object.values(o.h[0]).length*.08+(o.half?.15:0)),mx=Math.max(40,78-Math.min(32,(D.day-1)*4))*cx*(has('paciencia')?1.35:1);
+ Q.push({id:++cid,who:pick(NAMES),face:faceSvg(),o,pat:mx,mx});lastSpawn=performance.now();beep(880,.08,'triangle',.08);if(Q.length===1&&!result)ai=0;renderQ();renderTicket();hint()}
+/* --- massa e camadas --- */
+const CELLS=[];for(let y=-95;y<=95;y+=10)for(let x=-95;x<=95;x+=10)if(Math.hypot(x,y)<=80)CELLS.push([x,y]);
+function newPizza(){pz={L:{s:{D:[],C:new Set()},c:{D:[],C:new Set()},h:{D:[],C:new Set()}},tops:[],bake:null,sl:0,borda:false};step='montar';sel='sauce';render()}
+const cov=k=>pz.L[k].C.size/CELLS.length,LR={s:17,c:15,h:17};
+function dab(k,x,y){const L=pz.L[k];if(Math.hypot(x,y)>94)return false;const l=L.D[L.D.length-1];if(l&&Math.hypot(l[0]-x,l[1]-y)<6)return false;if(L.D.length>900)return false;L.D.push([Math.round(x),Math.round(y)]);CELLS.forEach(([cx,cy],i)=>{if(Math.hypot(cx-x,cy-y)<=LR[k])L.C.add(i)});return true}
+function topsSvg(arr){return arr.map(t=>`<g transform="translate(${t.x} ${t.y}) rotate(${t.r})">${T(t.t).svg}</g>`).join('')}
+function pizzaSvg(){const bk=pz.bake,crust=bk==='cru'?'#f3dca6':bk==='bem'?'#b06a2c':bk==='queimada'?'#4a2a1a':bk?'#d99a4e':'#efd29a';
+ let s=`<circle r="100" fill="${crust}"/><circle r="100" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/>`;
+ if(pz.borda)s+=`<circle r="94" fill="none" stroke="${bk&&bk!=='cru'?'#f2c54a':'#fff3c4'}" stroke-width="8" stroke-dasharray="3 7" stroke-linecap="round"/>`;
+ const chc=bk==='queimada'?'#8a6a2a':bk&&bk!=='cru'?'#f2c54a':'#f8e08a',dot=(k,col,r)=>pz.L[k].D.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`).join('');
+ s+='<defs><clipPath id="zclip"><circle r="89"/></clipPath></defs><g clip-path="url(#zclip)">'+dot('s','#c8402a',17)+dot('h','#5a2e14',17)+pz.L.c.D.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="15" fill="${chc}"/>`+(i%5===0?`<circle cx="${x+4}" cy="${y-3}" r="5" fill="#fff1b8" opacity=".6"/>`:'')).join('')+'</g>';
+ s+=topsSvg(pz.tops);if(bk==='queimada')s+='<circle r="100" fill="#1f1d1d" opacity=".35"/>';
+ for(let i=0;i<pz.sl;i++){const a=Math.PI*2*i/pz.sl-Math.PI/2;s+=`<line x1="0" y1="0" x2="${Math.cos(a)*101}" y2="${Math.sin(a)*101}" stroke="#3a2f2a" stroke-width="2.5"/>`}
+ if(step==='montar')s+='<line x1="0" y1="-104" x2="0" y2="104" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="5 5"/>';return s}
+function miniSvg(o){return `<svg viewBox="-104 -104 208 208" style="width:120px;height:120px;display:block;margin-top:6px"><circle r="100" fill="#efd29a"/><circle r="88" fill="#c8402a"/><circle r="84" fill="#f8e08a"/>${o.borda?'<circle r="94" fill="none" stroke="#fff3c4" stroke-width="8" stroke-dasharray="3 7" stroke-linecap="round"/>':''}${topsSvg(o.pic)}<line x1="0" y1="-100" x2="0" y2="100" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-dasharray="6 6"/></svg>`}
+/* --- interface --- */
+const cus=()=>Q[ai];
+function renderQ(){qE.innerHTML=Q.map((c,i)=>{const f=Math.max(0,c.pat/c.mx);return `<button class="zc${i===ai?' on':''}" data-q="${i}" aria-label="Pedido de ${esc(c.who)}"><svg viewBox="0 0 16 16" shape-rendering="crispEdges">${c.face}</svg><span><b>${esc(c.who)}</b><i style="width:${f*100}%;background:${f>.5?'var(--lime)':f>.25?'var(--yel)':'var(--bad)'}"></i></span></button>`}).join('')+(Q.length<3&&D.served+Q.length<10?'<div class="zc wait">próximo cliente chegando…</div>':'')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderTicket(){const c=cus();
+ if(result){$('#zface').innerHTML=result.face;$('#zwho').textContent=result.head;$('#zord').textContent=result.text;return}
+ if(!c){$('#zface').innerHTML='';$('#zwho').textContent=`Dia ${D.day}`;$('#zord').textContent='Esperando o próximo cliente…';return}
+ $('#zface').innerHTML=c.face;$('#zwho').textContent=(c.o.kind==='nome'?'Sabor da casa · ':c.o.kind==='desenho'?'Pedido desenhado · ':'Pedido de ')+c.who;
+ const p=$('#zord');p.textContent=say(c.o);if(c.o.kind==='desenho')p.insertAdjacentHTML('beforeend',miniSvg(c.o))}
+function hint(){const h=$('#zhint');h.textContent=result||step!=='montar'?'':sel==='sauce'||sel==='choc'||sel==='cheese'?'Arraste o dedo na massa para espalhar.':sel?`Toque na pizza para pôr ${T(sel).n}. A linha tracejada divide as metades.`:'Escolha um ingrediente.'}
+function render(){if(!pz)return;svgE.innerHTML=pizzaSvg();stats();hint();renderQ();renderTicket();
+ if(result){bins.innerHTML='';actE.innerHTML='<button class="pb f" id="znext">'+(D.served>=10&&!Q.length?'Fechar o dia':'Próximo pedido')+'</button>'}
+ else if(step==='montar'){const pc=k=>Math.round(cov(k)*100),cls=(k,id)=>sel===id?'on':cov(k)>=.85?'ok':'';
+  bins.innerHTML=`<button data-b="sauce" class="${cls('s','sauce')}"><svg viewBox="-12 -12 24 24"><circle r="10" fill="#c8402a"/></svg>Molho ${pc('s')}%</button><button data-b="cheese" class="${cls('c','cheese')}"><svg viewBox="-12 -12 24 24"><circle r="10" fill="#f8e08a"/></svg>Queijo ${pc('c')}%</button>`+
+  (has('doce')?`<button data-b="choc" class="${cls('h','choc')}"><svg viewBox="-12 -12 24 24"><circle r="10" fill="#5a2e14"/></svg>Chocolate ${pc('h')}%</button>`:'')+
+  (has('borda')?`<button data-b="borda" class="${pz.borda?'ok':''}"><svg viewBox="-12 -12 24 24"><circle r="9" fill="none" stroke="#fff3c4" stroke-width="4" stroke-dasharray="2 3"/></svg>Borda ${pz.borda?'sim':'não'}</button>`:'')+
+  TP.filter(t=>has(t.lock)).map(t=>`<button data-b="${t.id}" class="${sel===t.id?'on':''}"><svg viewBox="-12 -12 24 24">${t.svg}</svg>${t.n}</button>`).join('');
+  actE.innerHTML='<button class="pb" id="zclr">Recomeçar</button><button class="pb" id="zrm">Tirar última</button><button class="pb f" id="zbake">Assar</button>'}
+ else if(step==='cortar'){const c=cus();bins.innerHTML=(has('cortador')&&c?`<button data-cut="${c.o.sl}" style="grid-column:1/-1;background:var(--lime);color:var(--k);border-color:var(--lime)">Cortador automático · ${c.o.sl} pedaços</button>`:'')+[4,6,8].map(n=>`<button data-cut="${n}" class="${pz.sl===n?'on':''}"><b style="font-size:20px">${n}</b>pedaços</button>`).join('')+'<button data-cut="0">Sem cortar</button>';actE.innerHTML='<button class="pb f" id="zgo">Entregar</button>'}}
+qE.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||result)return;ai=+b.dataset.q;render()});
+bins.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cut!=null){pz.sl=+b.dataset.cut;beep(700,.05,'square',.05);render();return}
+ const k=b.dataset.b;if(k==='borda'){pz.borda=!pz.borda;beep(420,.06,'sine',.06)}else sel=sel===k?null:k;render()});
+let painting=false;const layer=()=>sel==='sauce'?'s':sel==='cheese'?'c':sel==='choc'?'h':null;
+function pt(e){const q=svgE.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(svgE.getScreenCTM().inverse())}
+svgE.addEventListener('pointerdown',e=>{if(step!=='montar'||result||!layer())return;e.preventDefault();painting=true;try{svgE.setPointerCapture(e.pointerId)}catch(x){}const p=pt(e);if(dab(layer(),p.x,p.y))svgE.innerHTML=pizzaSvg()});
+svgE.addEventListener('pointermove',e=>{if(!painting)return;const p=pt(e),k=layer(),L=pz.L[k].D,l=L[L.length-1];let ch=false;if(l){const d=Math.hypot(p.x-l[0],p.y-l[1]),n=Math.min(8,Math.floor(d/6));for(let i=1;i<=n;i++)ch=dab(k,l[0]+(p.x-l[0])*i/n,l[1]+(p.y-l[1])*i/n)||ch}else ch=dab(k,p.x,p.y);if(ch){svgE.innerHTML=pizzaSvg();if(Math.random()<.15)beep(200,.03,'sine',.03)}});
+['pointerup','pointercancel'].forEach(n=>svgE.addEventListener(n,()=>{if(painting){painting=false;render()}}));
+svgE.addEventListener('click',e=>{if(step!=='montar'||result||layer())return;if(!sel){$('#zord').animate([{opacity:.4},{opacity:1}],300);return}const p=pt(e);if(Math.hypot(p.x,p.y)>86)return;
+ pz.tops.push({t:sel,x:Math.round(p.x),y:Math.round(p.y),r:R(360)});beep(500+R(200),.04,'triangle',.07);svgE.innerHTML=pizzaSvg()});
+actE.addEventListener('click',e=>{const id=e.target.id;if(id==='zclr')newPizza();if(id==='zrm'){pz.tops.pop();render()}if(id==='zbake')bake();if(id==='zgo')deliver();if(id==='znext'){result=null;ai=0;newPizza();checkDay()}});
+/* --- forno --- */
+const ZONE=()=>has('forno')?[.38,.62,.78]:[.45,.58,.68];
+function bake(){if(!pz.L.s.D.length&&!pz.L.c.D.length&&!pz.L.h.D.length&&!pz.tops.length){$('#zord').animate([{opacity:.4},{opacity:1}],300);return}
+ const[a,,c]=ZONE(),bm=cus()&&cus().o.bake==='bem';step='forno';bakeV=0;
+ ovE.innerHTML=`<div><h3 style="font:700 26px var(--disp);margin:0">No forno</h3><p style="margin:6px 0 0;font:400 14px var(--mono)">Tire quando o ponteiro estiver no verde${bm?' (bem passada: no fim do verde)':''}.</p><div class="bar" style="background:linear-gradient(90deg,#f6d9a0 0 ${a*100}%,var(--lime) ${a*100}% ${c*100}%,#8a3b1e ${c*100}% 100%)"><i id="zneedle"></i></div><button class="pb f" id="zout" style="border-color:var(--or)">Tirar do forno</button></div>`;ovE.classList.add('on');
+ const nd=$('#zneedle');let last=performance.now();const f=t=>{const dt=(t-last)/1000;last=t;bakeV+=dt*.42;nd.style.left=Math.min(100,bakeV*100)+'%';if(bakeV>=1.05){out();return}if(step==='forno')raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);
+ $('#zout').onclick=out;beep(200,.3,'sine',.08)}
+function out(){if(step!=='forno')return;cancelAnimationFrame(raf);const v=bakeV,[a,b,c]=ZONE();pz.bake=v<a?'cru':v<=c?(v>b?'bem':'normal'):'queimada';ovE.classList.remove('on');step='cortar';beep(620,.1,'triangle',.1);render()}
+/* --- entrega --- */
+const cnt=(t,side)=>pz.tops.filter(x=>x.t===t&&(side==null||(side===0?x.x<0:x.x>=0))).length;
+function judge(o){let pen=0;const miss=[],want=new Set([...Object.keys(o.h[0]),...Object.keys(o.h[1])]),sweet=o.b==='choc';
+ const cs=cov('s'),cc=cov('c'),ch=cov('h');
+ if(o.b==='molho'){if(cs<.5){pen+=1;miss.push('faltou molho')}else if(cs<.82){pen+=.5;miss.push('molho falhado')}}else if(cs>.1){pen+=1;miss.push(sweet?'molho de tomate na pizza doce?!':'eu pedi sem molho')}
+ if(sweet){if(ch<.5){pen+=1;miss.push('faltou chocolate')}else if(ch<.82){pen+=.5;miss.push('chocolate falhado')}if(cc>.1){pen+=1;miss.push('queijo na pizza doce?!')}}
+ else{if(ch>.1){pen+=1;miss.push('chocolate numa pizza salgada?!')}if(cc<.5){pen+=1;miss.push('faltou queijo')}else if(cc<.82){pen+=.5;miss.push('queijo mal espalhado')}}
+ for(const t of new Set(pz.tops.map(x=>x.t)))if(!want.has(t)){pen+=1;miss.push(`não pedi ${T(t).n}`)}
+ let e;if(o.half){const tr=(a,b)=>{let s=0;for(const t of want)s+=Math.abs(cnt(t,a)-(o.h[0][t]||0))+Math.abs(cnt(t,b)-(o.h[1][t]||0));return s};e=Math.min(tr(0,1),tr(1,0))}else{e=0;for(const t of want)e+=Math.abs(cnt(t)-(o.h[0][t]||0))}
+ if(e){pen+=e<=2?.5:e<=5?1:2;const t0=[...want].find(t=>o.half?false:cnt(t)!==(o.h[0][t]||0));miss.push(o.half?(e<=2?'quase certinho nas metades':'as metades ficaram erradas'):t0?`${o.h[0][t0]} ${T(t0).pl}, não ${cnt(t0)}`:'quantidades erradas')}
+ if(o.borda&&!pz.borda){pen+=1;miss.push('cadê a borda recheada?')}else if(!o.borda&&pz.borda){pen+=.5;miss.push('não pedi borda recheada')}
+ const wb=o.bake==='bem'?'bem':'normal';if(pz.bake!==wb){if(pz.bake==='queimada'){pen+=2;miss.push('queimou')}else if(pz.bake==='cru'){pen+=1.5;miss.push('ficou crua')}else{pen+=.5;miss.push(wb==='bem'?'pedi bem passada':'passou um pouco do ponto')}}
+ if(pz.sl!==o.sl){pen+=1;miss.push(pz.sl?`pedi ${o.sl} pedaços`:'não cortou')}
+ return{st:Math.max(0,Math.round((3-pen)*2)/2),miss}}
+function deliver(){const c=cus();if(!c){$('#zord').animate([{opacity:.4},{opacity:1}],300);return}
+ const{st,miss}=judge(c.o),frac=Math.max(0,c.pat/c.mx),tip=st>=2.5?Math.round(frac*12):0,earn=st>0?Math.round(10+st*6+tip+(c.o.kind!=='texto'?4:0)+(c.o.borda?3:0)):2;
+ co+=earn;nOr++;stars+=st;D.served++;D.earn+=earn;D.st+=st;D.stN++;if(!D.best||st>D.best.st)D.best={st,who:c.who,txt:say(c.o)};Q.splice(ai,1);ai=0;saveAll();
+ const lines=st>=3?['Perfeita! Exatamente como eu queria.','Nossa, que pizza linda!','Essa vai ser a melhor da semana!']:st>=2?['Ficou boa!','Gostei, obrigado!']:st>=1?['Hmm, dá pra comer…','Não era bem isso…']:['Isso não é o que eu pedi!','Vou pensar duas vezes antes de voltar…'];
+ result={face:c.face,head:`${c.who} · ${'★'.repeat(Math.floor(st))}${st%1?'½':''}${'☆'.repeat(3-Math.ceil(st))}`,text:`"${pick(lines)}" ${miss.length?'('+miss.slice(0,3).join('; ')+') ':''}+${earn} moedas${tip?` (gorjeta ${tip})`:''}.`};
+ if(st>=2.5)[523,659,784].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*100));else beep(st>=1.5?440:180,.2,'triangle',.1);step='entregue';render()}
+/* --- tempo, fila e dia --- */
+function leave(i){const c=Q[i];Q.splice(i,1);D.served++;D.left++;nOr++;saveAll();if(i<ai)ai--;else if(i===ai){ai=0}beep(150,.3,'sawtooth',.08);
+ if(ai>=Q.length)ai=0;render();$('#zhint').textContent=`${c.who} cansou de esperar e foi embora.`;checkDay()}
+function checkDay(){if(D.served>=10&&!Q.length&&!result&&!summary){summary=true;const m=D.stN?(D.st/D.stN).toFixed(1):'0';
+ overlay($('#zend'),`Fim do dia ${D.day}`,`Você ganhou ${D.earn} moedas. Média ${m} estrelas, ${D.left} cliente${D.left===1?' foi':'s foram'} embora.`+(D.best?` Melhor pizza: ${D.best.who}, ${D.best.st} estrelas.`:''),'Próximo dia',()=>{summary=false;D={day:D.day+1,served:0,earn:0,st:0,stN:0,left:0,best:null};saveAll();lastSpawn=0;render()})}}
+function loopT(){clearInterval(tick);lastT=performance.now();tick=setInterval(()=>{const t=performance.now(),dt=(t-lastT)/1000;lastT=t;if(!act||modal||summary)return;
+ for(let i=Q.length-1;i>=0;i--){if(i===ai&&(step==='forno'||result))continue;Q[i].pat-=dt;if(Q[i].pat<=0){leave(i);return}}
+ const gap=Math.max(7000,15000-D.day*800);if(Q.length<3&&D.served+Q.length<10&&(!Q.length||t-lastSpawn>gap))spawn();
+ qE.querySelectorAll('[data-q] i').forEach((el,i)=>{const c=Q[i];if(!c)return;const f=Math.max(0,c.pat/c.mx);el.style.width=f*100+'%';el.style.background=f>.5?'var(--lime)':f>.25?'var(--yel)':'var(--bad)'})},250)}
+/* --- loja e cardápio --- */
+function openMod(kind){modal=true;let h;
+ if(kind==='loja')h=`<h3>Loja · ${co} moedas</h3><div class="zl">${SHOP.map(s=>`<div class="zi"><div><b>${s.n}</b><span>${s.d}</span></div><button class="pb${own[s.id]?' on':' f'}" data-buy="${s.id}" ${own[s.id]||co<s.p?'disabled':''}>${own[s.id]?'Comprado':s.p+' moedas'}</button></div>`).join('')}</div>`;
+ else h=`<h3>Cardápio</h3><div class="zl">${REC.map(r=>{const ok=Object.keys(r.t).every(k=>has(T(k).lock)),need=[...new Set(Object.keys(r.t).map(k=>T(k).lock).filter(k=>k&&!own[k]))].map(k=>SHOP.find(s=>s.id===k).n);return `<div class="zi${ok?'':' off'}"><div><b>${r.n}</b><span>${r.b==='choc'?'Chocolate':'Molho e queijo'}, ${list(r.t)}.${ok?'':' Precisa comprar: '+need.join(', ')+'.'}</span></div></div>`}).join('')}</div><p style="font-size:13px">Sabores da casa são inteiros (sem metades). Os clientes pedem só pelo nome.</p>`;
+ mod.querySelector('.zm').innerHTML=h+'<div class="row" style="justify-content:flex-end"><button class="pb f" id="zclose">Fechar</button></div>';mod.classList.add('on')}
+mod.addEventListener('click',e=>{if(e.target===mod||e.target.id==='zclose'){mod.classList.remove('on');modal=false;render();return}const b=e.target.closest('[data-buy]');if(!b)return;const s=SHOP.find(x=>x.id===b.dataset.buy);if(own[s.id]||co<s.p)return;co-=s.p;own[s.id]=1;saveAll();[660,880].forEach((f,k)=>setTimeout(()=>beep(f,.12),k*90));openMod('loja')});
+$('#zshop').addEventListener('click',()=>openMod('loja'));$('#zmenu').addEventListener('click',()=>openMod('cardapio'));
+G.pizzaria={enter(){act=true;if(!pz)newPizza();render();loopT();checkDay()},leave(){act=false;clearInterval(tick);if(step==='forno'){cancelAnimationFrame(raf);ovE.classList.remove('on');step='montar'}}};
+}
+
+/* ---------- TRUCO MINEIRO ---------- */
+{
+const tw=$('#tw'),ov=$('#tov'),al=$('#tal'),VAL=[[2,'Mão'],[4,'Truco'],[6,'Seis'],[10,'Nove'],[12,'Doze']];
+let T=store.get('truco',null);if(!T||!T.p)T={n:['Nós','Eles'],p:[0,0],w:[0,0]};let H=[],wl=null,wakeOn=false;
+const save=()=>store.set('truco',T),snap=()=>JSON.parse(JSON.stringify(T));
+tw.insertAdjacentHTML('afterbegin',[0,1].map(t=>`<div class="tm${t?' b':''}" data-t="${t}"><input aria-label="Nome do time ${t+1}" maxlength="18"><div class="pt">0</div><div class="ms">${'<i></i>'.repeat(6)}</div><div class="wn"><span>partidas</span><b>0</b></div><div class="bt">${VAL.map(([v,l],i)=>`<button data-v="${v}" class="${i===0?'big':''}">${l}<b>+${v}</b></button>`).join('')}<button data-v="-2">Tirar<b>−2</b></button></div></div>`).join(''));
+const P=[...tw.querySelectorAll('.tm')];
+function render(){P.forEach((el,t)=>{const inp=el.querySelector('input');if(document.activeElement!==inp)inp.value=T.n[t];el.querySelector('.pt').textContent=T.p[t];el.querySelectorAll('.ms i').forEach((i,k)=>i.classList.toggle('on',T.p[t]>=(k+1)*2));el.querySelector('.wn b').textContent=T.w[t];el.classList.toggle('lead',T.p[t]>T.p[1-t])});
+ const d=[0,1].filter(t=>T.p[t]===10);
+ if(d.length===2){al.innerHTML='<b>Mão de ferro.</b> Os dois times estão com 10: todos jogam sem ver as cartas, ninguém pode trucar, e quem ganhar a mão leva a partida.';al.classList.add('on')}
+ else if(d.length===1){al.innerHTML=`<b>Mão de dez para ${esc(T.n[d[0]])}.</b> Os parceiros podem ver as cartas um do outro. Se jogarem, a mão vale 4 e ninguém truca. Se correrem, ${esc(T.n[1-d[0]])} leva 2.`;al.classList.add('on')}
+ else al.classList.remove('on');$('#tundo').disabled=!H.length}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function add(t,v){if(ov.classList.contains('on'))return;H.push(snap());if(H.length>60)H.shift();T.p[t]=Math.max(0,T.p[t]+v);
+ if(v>0)beep(v>=10?880:v>=6?740:v>=4?660:520,.12,'triangle',.14);else beep(240,.1,'square',.08);
+ if(T.p[t]>=12){T.w[t]++;save();render();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.22),k*100));overlay(ov,`${T.n[t]} venceu!`,`Placar de partidas: ${T.n[0]} ${T.w[0]} × ${T.w[1]} ${T.n[1]}`,'Nova partida',()=>{H.push(snap());T.p=[0,0];save();render()});return}
+ save();render()}
+tw.addEventListener('click',e=>{const b=e.target.closest('.bt button');if(!b)return;add(+b.closest('.tm').dataset.t,+b.dataset.v)});
+P.forEach((el,t)=>el.querySelector('input').addEventListener('input',e=>{T.n[t]=e.target.value.trim()||(t?'Eles':'Nós');save();render()}));
+$('#tundo').addEventListener('click',()=>{if(!H.length)return;T=H.pop();ov.classList.remove('on');save();render()});
+$('#tnew').addEventListener('click',()=>{H.push(snap());T.p=[0,0];ov.classList.remove('on');save();render()});
+$('#tzero').addEventListener('click',()=>{H.push(snap());T.p=[0,0];T.w=[0,0];ov.classList.remove('on');save();render()});
+async function lock(){try{if(wakeOn&&navigator.wakeLock&&!document.hidden&&cur==='truco')wl=await navigator.wakeLock.request('screen')}catch(e){wakeOn=false;drawWake('indisponível aqui')}}
+function drawWake(x){const b=$('#twake');b.textContent='Tela acesa: '+(x||(wakeOn?'sim':'não'));b.classList.toggle('on',wakeOn)}
+$('#twake').addEventListener('click',async()=>{if(!('wakeLock' in navigator)){drawWake('indisponível aqui');return}wakeOn=!wakeOn;drawWake();if(wakeOn)await lock();else if(wl){wl.release().catch(()=>{});wl=null}});
+G.truco={enter(){render();lock()},leave(){if(wl){wl.release().catch(()=>{});wl=null}}};
+}
+
+/* ---------- BACKUP ---------- */
+{
+const PFX='jogoteca.',msg=$('#bkmsg'),dlg=$('#bkdlg'),ta=$('#bkta');let onYes=null;
+const say=(t,bad)=>{msg.textContent=t;msg.style.color=bad?'var(--bad)':'var(--lime)'};
+function dump(){const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX))data[k.slice(PFX.length)]=localStorage.getItem(k)}}catch(e){}return{app:'OffPlay',versao:1,salvoEm:new Date().toISOString(),dados:data}}
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function ask(title,text,paste,yes){$('#bkdt').textContent=title;$('#bkdp').textContent=text;ta.hidden=!paste;ta.value='';$('#bkyes').textContent=paste?'Restaurar':'Substituir';onYes=yes;dlg.classList.add('on');(paste?ta:$('#bkyes')).focus()}
+const close=()=>{dlg.classList.remove('on');onYes=null};
+$('#bkno').addEventListener('click',close);dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+$('#bkyes').addEventListener('click',()=>{const f=onYes;close();f&&f()});
+function load(txt){let b;try{b=JSON.parse(txt.trim())}catch(e){say('Esse arquivo não é um backup do OffPlay.',true);return}
+ if(!b||b.app!=='OffPlay'||typeof b.dados!=='object'||!b.dados){say('Esse arquivo não é um backup do OffPlay.',true);return}
+ const n=Object.keys(b.dados).length,quando=b.salvoEm?new Date(b.salvoEm).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'data desconhecida';
+ ask('Restaurar backup?',`Backup de ${quando} com ${n} ite${n===1?'m':'ns'}. Seus recordes e partidas atuais neste aparelho serão substituídos.`,false,()=>{
+  try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX))old.push(k)}old.forEach(k=>localStorage.removeItem(k));
+   for(const[k,v]of Object.entries(b.dados))if(typeof v==='string')localStorage.setItem(PFX+k,v)}catch(e){say('Não deu para gravar neste navegador.',true);return}
+  say('Backup restaurado. Recarregando…');setTimeout(()=>location.reload(),700)})}
+$('#bkout').addEventListener('click',async()=>{const txt=JSON.stringify(dump(),null,1),name=`offplay-backup-${hoje()}.json`;
+ try{const file=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Backup OffPlay'});say('Backup pronto. Guarde no iCloud Drive para não perder.');return}}catch(e){if(e&&e.name==='AbortError'){say('Backup cancelado.',true);return}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);say(`Arquivo ${name} salvo. Se não aparecer, use "Copiar código".`)}catch(e){say('Este navegador não salva arquivos daqui. Use "Copiar código".',true)}});
+$('#bkcopy').addEventListener('click',async()=>{const txt=JSON.stringify(dump());try{await navigator.clipboard.writeText(txt);say('Código copiado. Cole numa nota do iCloud ou num e-mail para guardar.')}catch(e){ask('Copie o código','Selecione tudo e copie. Depois cole numa nota do iCloud.',true,()=>{});ta.value=txt;ta.select();$('#bkyes').textContent='Pronto'}});
+$('#bkin').addEventListener('click',()=>$('#bkfile').click());
+$('#bkfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;f.text().then(load,()=>say('Não consegui ler o arquivo.',true))});
+$('#bkpaste').addEventListener('click',()=>ask('Colar código','Cole abaixo o código que você guardou.',true,()=>{const v=ta.value;if(v.trim())load(v)}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))close()},true);
 }
 
 /* ---------- ROTAS ---------- */

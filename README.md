@@ -1,17 +1,26 @@
 # OffPlay
 
-Seis jogos clássicos num app só, que funciona **sem internet** depois da primeira visita e pode ser instalado na tela inicial do celular.
+Treze jogos num app só, que funciona **sem internet** depois da primeira visita e pode ser instalado na tela inicial do celular.
 
 | Jogo | Como funciona |
 |---|---|
-| **Teclas Pretas** | Toque só nas teclas pretas, de baixo para cima. Modo clássico (50 teclas contra o relógio) e modo arcade (vai acelerando). |
-| **Xadrez** | Contra o celular (fácil, médio ou difícil) ou com um amigo no mesmo aparelho. Roque, en passant e promoção. |
+| **Teclas Pretas** | Toque só nas teclas pretas, de baixo para cima. Modo clássico (50 teclas contra o relógio) e modo arcade (vai acelerando), com 4, 5 ou 6 colunas e recordes separados. |
+| **Xadrez** | Peças em pixel no estilo tapeçaria, com visão em perspectiva opcional. Contra o celular (fácil, médio ou difícil) ou com um amigo no mesmo aparelho. Roque, en passant e promoção. |
 | **Deslize** | Quebra-cabeça de números em 3×3, 4×4 ou 5×5. |
 | **Campo Minado** | Fácil, médio e difícil. Segure uma casa (ou use o botão direito) para pôr bandeira. |
 | **Dobra** | Junte números iguais até chegar a 2048. Deslize o dedo ou use as setas. |
 | **Sudoku** | Três níveis, com notas, dicas e contagem de erros. |
+| **Cobrinha** | Coma as frutas e cresça; três velocidades, setas, deslize ou botões. |
+| **Paciência** | Klondike virando 1 ou 3 cartas; toque na carta e ela vai para o melhor lugar, com desfazer e completar automático. |
+| **Palpite** | Descubra a palavra de 5 letras em 6 tentativas, com acentos automáticos e estatísticas. |
+| **Jogo da Velha** | Contra o celular (fácil ou impossível) ou 2 jogadores. |
+| **Ligue 4** | Contra o celular em três níveis ou 2 jogadores. |
+| **Pizzaria** | Fila de até 3 clientes com paciência, dias de 10 pedidos com resumo, molho e queijo espalhados com o dedo, sabores da casa, pedidos desenhados, borda recheada, pizzas doces e loja com melhorias. |
+| **Truco Mineiro** | Marcador de pontos até 12: mão 2, truco 4, seis 6, nove 10, doze 12, aviso de mão de dez e mão de ferro, desfazer, partidas vencidas e tela sempre acesa. |
 
 Recordes e partidas em andamento ficam salvos no próprio aparelho (`localStorage`). Não há anúncios, contas nem rastreamento.
+
+**Backup:** no fim do menu, "Salvar backup" gera um arquivo `.json` com recordes e partidas (no iPhone, escolha *Salvar em Arquivos → iCloud Drive*). "Restaurar backup" lê esse arquivo e, depois de confirmar, substitui os dados do aparelho. "Copiar código" e "Colar código" fazem o mesmo pelo texto, para guardar numa nota.
 
 ## Publicar no GitHub Pages
 
@@ -51,4 +60,6 @@ Ao alterar qualquer arquivo, aumente a versão em `sw.js` (`offplay-v1` → `off
 
 ## Licença
 
-[MIT](LICENSE)
+O código do OffPlay está sob a licença [MIT](LICENSE).
+
+A lista de palavras do Palpite vem de [pythonprobr/palavras](https://github.com/pythonprobr/palavras), baseada no dicionário pt_BR do LibreOffice, e continua sob a [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/).
