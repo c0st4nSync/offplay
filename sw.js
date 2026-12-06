@@ -1,18 +1,18 @@
 // OffPlay: guarda o app no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo para os celulares baixarem a nova.
-const VERSAO = 'offplay-v22';
+const VERSAO = 'offplay-v23';
 const ARQUIVOS = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'icon-192.png',
+  'icon-512.png',
+  'icon-maskable-512.png',
+  'apple-touch-icon.png'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSAO).then(c => Promise.all(ARQUIVOS.map(a => c.add(a).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

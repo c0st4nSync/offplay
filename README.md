@@ -27,7 +27,7 @@ Recordes e partidas em andamento ficam salvos no próprio aparelho (`localStorag
 ## Publicar no GitHub Pages
 
 1. Crie um repositório **público** no GitHub (por exemplo `offplay`).
-2. Envie todos os arquivos desta pasta para a raiz do repositório, incluindo `.nojekyll` e a pasta `icons/`.
+2. Envie todos os arquivos desta pasta para a raiz do repositório, incluindo `.nojekyll` e os quatro ícones `.png` (todos ficam soltos na raiz, sem pastas).
    Pelo site: **Add file → Upload files**, arraste tudo e clique em **Commit changes**.
 3. Vá em **Settings → Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e salve.
 4. Em um ou dois minutos o jogo fica em `https://SEU-USUARIO.github.io/offplay/`.
@@ -55,7 +55,7 @@ python3 -m http.server 8000
 index.html            o app inteiro (HTML, CSS e JavaScript)
 manifest.webmanifest  nome, cores e ícones para instalar
 sw.js                 guarda os arquivos para jogar offline
-icons/                ícones do app
+*.png                 ícones do app (apple-touch-icon.png é o do iPhone)
 ```
 
 Ao alterar qualquer arquivo, aumente a versão em `sw.js` (`offplay-v1` → `offplay-v2`) para que os aparelhos baixem a atualização.
