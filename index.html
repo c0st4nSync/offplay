@@ -108,9 +108,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
 .cb.th-neo{box-shadow:0 0 0 7px #0b0b18,0 0 0 9px #31f2ff,0 0 26px 9px rgba(49,242,255,.35)}
 .cb.th-neo{gap:1px;background:linear-gradient(135deg,#31f2ff88,#ff3cc888)}.cb.th-neo .sq{background:#1b1b33}.cb.th-neo .sq.d{background:#0d0d1c}
 .cb.th-neo .sq .lb,.cb.th-cor .sq .lb,.cb.th-tor .sq .lb,.cb.th-mad .sq .lb,.cb.th-mar .sq .lb{color:rgba(0,0,0,.55)}.cb.th-neo .sq .lb{color:#31f2ff}.cb.th-mar .sq.d .lb,.cb.th-mad .sq.d .lb,.cb.th-tor .sq.d .lb{color:rgba(255,255,255,.75)}
+.cb{position:relative}.xarw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .sq.lm{box-shadow:inset 0 0 0 100px rgba(90,130,255,.3)}
 .sq.sel{box-shadow:inset 0 0 0 100px rgba(247,201,51,.6)}
 .sq.chk{box-shadow:inset 0 0 0 100px rgba(255,77,94,.72)}
+.sq.pm{box-shadow:inset 0 0 0 100px rgba(214,40,40,.62)}
+.sq.pm.sel{box-shadow:inset 0 0 0 100px rgba(214,40,40,.8)}
 .sq.t::after{content:"";position:absolute;width:24%;height:24%;background:rgba(90,130,255,.85)}
 .sq.t.cap::after{width:84%;height:84%;background:transparent;border:calc(var(--z)/160 + 2px) dashed rgba(247,201,51,.95)}
 .sq .lb{position:absolute;font:700 10px/1 var(--mono);left:3px;bottom:2px;color:#141416;opacity:.55}
@@ -346,7 +349,7 @@ body.nozoom #pwrap,body.nozoom #pcv{touch-action:none}
     <div class="msg" id="xmsg"></div>
     <div class="wrap cbw"><div class="cb" id="xbd"></div></div>
     <div class="row"><button class="pb f" id="xnew">Novo jogo</button><button class="pb" id="xundo">Desfazer</button><button class="pb" id="x3d">Perspectiva: não</button></div>
-    <div class="row"><button class="pb" id="xpec">Peças: Pixel</button><button class="pb" id="xtab">Tabuleiro: Tapeçaria</button></div>
+    <div class="row"><button class="pb" id="xpec">Peças: Pixel</button><button class="pb" id="xtab">Tabuleiro: Tapeçaria</button><button class="pb" id="xarwb">Setas: desligadas</button></div>
   </div>
 </section>
 
@@ -735,27 +738,58 @@ const applyTab=()=>{Object.keys(TBN).forEach(k=>bd.classList.toggle('th-'+k,k===
 let S,hist=[],sel=-1,tg=[],lastM=null,lv=store.get('xadrezLv',2),over=false,busy=false;
 setSeg($('#xmode'),'m',lv);
 const cpu=()=>lv>0;
-function newGame(){S=CH.start();hist=[];sel=-1;tg=[];lastM=null;over=false;busy=false;post(true)}
+function newGame(){clrArw();clrPm();S=CH.start();hist=[];sel=-1;tg=[];lastM=null;over=false;busy=false;post(true)}
 let flipped=false;
-function render(){const chk=CH.inCheck(S)?S.b.indexOf(S.t==='w'?'K':'k'):-1;let h='';const fl=!cpu()&&(over?flipped:S.t==='b');
- for(let k=0;k<64;k++){const i=fl?63-k:k,r=i>>3,c=i&7,dc=fl?7-c:c,dr=fl?7-r:r,p=S.b[i],t=tg.find(m=>m.t===i);let cl='sq'+((r+c)%2?' d':'');
-  if(lastM&&(lastM.f===i||lastM.t===i))cl+=' lm';if(i===sel)cl+=' sel';if(i===chk)cl+=' chk';if(t)cl+=' t'+(p||t.ep?' cap':'');
+let ARW=[],MRK=new Set(),arwMode=false,arwS=null,curFl=false;
+function sqXY(i){const r=i>>3,c=i&7;return[(curFl?7-c:c)+.5,(curFl?7-r:r)+.5]}
+function arrowSvg(){if(!ARW.length&&!MRK.size)return '';let h='<svg class="xarw" viewBox="0 0 8 8" aria-hidden="true">';const col='rgba(255,170,0,.82)';
+ MRK.forEach(i=>{const[x,y]=sqXY(i);h+=`<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="rgba(235,80,60,.85)" stroke-width=".09"/>`});
+ ARW.forEach(([a,b])=>{const[x1,y1]=sqXY(a),[x2,y2]=sqXY(b),dx=x2-x1,dy=y2-y1,kn=(Math.abs(dx)===1&&Math.abs(dy)===2)||(Math.abs(dx)===2&&Math.abs(dy)===1);let pts=kn?(Math.abs(dy)===2?[[x1,y1],[x1,y2],[x2,y2]]:[[x1,y1],[x2,y1],[x2,y2]]):[[x1,y1],[x2,y2]];
+  const[px,py]=pts[pts.length-2],L=Math.hypot(x2-px,y2-py),ux=(x2-px)/L,uy=(y2-py)/L,hx=x2-ux*.38,hy=y2-uy*.38;pts[pts.length-1]=[hx,hy];
+  const s0=pts[0],s1=pts[1],l0=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);pts[0]=[s0[0]+(s1[0]-s0[0])/l0*.28,s0[1]+(s1[1]-s0[1])/l0*.28];
+  h+=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(3)).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width=".2" stroke-linejoin="round"/>`;
+  h+=`<polygon points="${x2.toFixed(3)},${y2.toFixed(3)} ${(hx-uy*.25).toFixed(3)},${(hy+ux*.25).toFixed(3)} ${(hx+uy*.25).toFixed(3)},${(hy-ux*.25).toFixed(3)}" fill="${col}"/>`});
+ return h+'</svg>'}
+const sqAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const q=el&&el.closest&&el.closest('#xbd .sq');return q?+q.dataset.i:null};
+bd.addEventListener('contextmenu',e=>e.preventDefault());
+bd.addEventListener('pointerdown',e=>{if(e.button===2&&(PM.length||psel>=0)){e.preventDefault();clrPm();msg.textContent='Pré-jogadas canceladas.';render();return}if(!(arwMode||e.button===2))return;const i=sqAt(e);if(i==null)return;e.preventDefault();arwS=i});
+document.addEventListener('pointerup',e=>{if(arwS==null)return;const a=arwS;arwS=null;const b=sqAt(e);if(b==null)return;
+ if(a===b){MRK.has(a)?MRK.delete(a):MRK.add(a)}else{const k=ARW.findIndex(([x,y])=>x===a&&y===b);if(k>=0)ARW.splice(k,1);else ARW.push([a,b])}beep(600,.03,'sine',.04);render()});
+const clrArw=()=>{ARW=[];MRK.clear()};
+let PM=[],psel=-1,ptg=[];
+function pmBoard(){const b=S.b.slice();PM.forEach(({f,t})=>{const p=b[f];b[t]=(p==='P'&&t<8)?'Q':p;b[f]='';if(p==='K'&&f===60&&(t===62||t===58)){const rf=t===62?63:56,rt=t===62?61:59;if(b[rf]==='R'){b[rt]='R';b[rf]=''}}});return b}
+function reach(b,i){const u=b[i].toUpperCase(),r=i>>3,c=i&7,o=[],ok=(rr,cc)=>rr>=0&&rr<8&&cc>=0&&cc<8,add=(rr,cc)=>{if(ok(rr,cc))o.push(rr*8+cc)};
+ if(u==='P'){add(r-1,c);if(r===6)add(r-2,c);add(r-1,c-1);add(r-1,c+1)}
+ else if(u==='N')[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([a,d])=>add(r+a,c+d));
+ else if(u==='K'){for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++)if(a||d)add(r+a,c+d);if(i===60){o.push(62,58)}}
+ else{const D=u==='B'?[[1,1],[1,-1],[-1,1],[-1,-1]]:u==='R'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];D.forEach(([a,d])=>{let rr=r+a,cc=c+d;while(ok(rr,cc)){o.push(rr*8+cc);rr+=a;cc+=d}})}
+ return o}
+const clrPm=()=>{PM=[];psel=-1;ptg=[]};
+function pmClick(i){const vb=pmBoard();
+ if(psel>=0&&ptg.includes(i)){PM.push({f:psel,t:i});psel=-1;ptg=[];beep(500,.04,'sine',.05);msg.textContent='Pré-jogada marcada. Toque numa casa vazia para cancelar.';render();return}
+ const p=vb[i];if(p&&CH.isW(p)&&psel!==i){psel=i;ptg=reach(vb,i);render();return}
+ const had=PM.length;clrPm();if(had)msg.textContent='Pré-jogadas canceladas.';render()}
+function render(){const chk=CH.inCheck(S)?S.b.indexOf(S.t==='w'?'K':'k'):-1;let h='';const fl=!cpu()&&(over?flipped:S.t==='b');curFl=fl;const VB=PM.length?pmBoard():S.b,pmS=new Set();PM.forEach(m=>{pmS.add(m.f);pmS.add(m.t)});
+ for(let k=0;k<64;k++){const i=fl?63-k:k,r=i>>3,c=i&7,dc=fl?7-c:c,dr=fl?7-r:r,p=VB[i],t=tg.find(m=>m.t===i);let cl='sq'+((r+c)%2?' d':'');
+  if(lastM&&(lastM.f===i||lastM.t===i))cl+=' lm';if(i===sel||i===psel)cl+=' sel';if(pmS.has(i))cl+=' pm';if(ptg.includes(i))cl+=' t'+(p?' cap':'');if(i===chk)cl+=' chk';if(t)cl+=' t'+(p||t.ep?' cap':'');
   const lb=(dc===0?8-r:'')+(dr===7?'abcdefgh'[c]:'');
   h+=`<button class="${cl}" data-i="${i}" aria-label="${'abcdefgh'[c]}${8-r}">${p?SPR(p):''}${lb?`<span class="lb">${lb}</span>`:''}</button>`}
- bd.innerHTML=h;$('#xundo').disabled=!hist.length||busy;
+ bd.innerHTML=h+arrowSvg();$('#xundo').disabled=!hist.length||busy;
  if(fl!==flipped){flipped=fl;if(spin){const b3=p3?'rotateX(34deg) scale(.95) ':'';bd.animate([{transform:b3+'rotate(180deg)'},{transform:b3+'rotate(0deg)'}],{duration:650,easing:'cubic-bezier(.5,0,.2,1)'})}}spin=false}
 let spin=false;
-function doMove(m){spin=true;hist.push({S,lastM});const cap=S.b[m.t]||m.ep;S=CH.make(S,m);lastM=m;sel=-1;tg=[];beep(cap?220:330,.09,'square',.08);post()}
+function doMove(m){spin=true;clrArw();hist.push({S,lastM});const cap=S.b[m.t]||m.ep;S=CH.make(S,m);lastM=m;sel=-1;tg=[];beep(cap?220:330,.09,'square',.08);post()}
 function post(fresh){const ms=CH.legal(S),chk=CH.inCheck(S),wt=S.t==='w';
  if(!ms.length){over=true;if(chk){const youWin=cpu()&&!wt;if(youWin&&!fresh)store.set('xadrezV',store.get('xadrezV',0)+1);msg.textContent=cpu()?(youWin?'Xeque-mate! Você venceu.':'Xeque-mate. O celular venceu.'):`Xeque-mate! ${wt?'Pretas':'Brancas'} vencem.`;if(youWin)[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*110))}else msg.textContent='Empate por afogamento.'}
  else if(CH.onlyKings(S.b)){over=true;msg.textContent='Empate: material insuficiente.'}
  else msg.textContent=(chk?'Xeque! ':'')+(cpu()?(wt?'Sua vez (brancas)':'Pensando…'):(wt?'Vez das brancas':'Vez das pretas'));
  render();
+ if(!over&&cpu()&&wt&&(PM.length||psel>=0)){if(PM.length){const pm=PM.shift(),m=ms.find(x=>x.f===pm.f&&x.t===pm.t);if(m){psel=-1;ptg=[];busy=true;setTimeout(()=>{busy=false;if(!over&&S.t==='w')doMove(m)},90);return}clrPm();render()}else{sel=psel;tg=ms.filter(x=>x.f===psel);psel=-1;ptg=[];render()}}
  if(!over&&cpu()&&!wt){busy=true;render();setTimeout(()=>{const t0=performance.now(),m=CH.best(S,lv===3?4:lv===2?3:1,lv===1?140:lv===2?10:0),wait=Math.max(0,650+Math.random()*900-(performance.now()-t0));setTimeout(()=>{if(!busy)return;busy=false;if(m)doMove(m)},wait)},60)}}
-bd.addEventListener('click',e=>{const q=e.target.closest('.sq');if(!q||over||busy)return;if(cpu()&&S.t!=='w')return;const i=+q.dataset.i,m=tg.find(x=>x.t===i);
+bd.addEventListener('click',e=>{if(arwMode)return;const q=e.target.closest('.sq');if(!q||over)return;if(cpu()&&S.t!=='w'){pmClick(+q.dataset.i);return}if(busy)return;const i=+q.dataset.i,m=tg.find(x=>x.t===i);
  if(m){doMove(m);return}const p=S.b[i];if(p&&CH.isW(p)===(S.t==='w')&&sel!==i){sel=i;tg=CH.legal(S).filter(x=>x.f===i)}else{sel=-1;tg=[]}render()});
-$('#xundo').addEventListener('click',()=>{if(busy||!hist.length)return;let h=hist.pop();if(cpu()&&h.S.t==='b'&&hist.length)h=hist.pop();S=h.S;lastM=h.lastM;over=false;sel=-1;tg=[];spin=true;post(true)});
+$('#xundo').addEventListener('click',()=>{if(busy||!hist.length)return;clrPm();let h=hist.pop();if(cpu()&&h.S.t==='b'&&hist.length)h=hist.pop();S=h.S;lastM=h.lastM;over=false;sel=-1;tg=[];spin=true;post(true)});
 $('#xnew').addEventListener('click',newGame);
+const drawArw=()=>{const x=$('#xarwb');x.textContent='Setas: '+(arwMode?'ligadas':'desligadas');x.classList.toggle('on',arwMode)};drawArw();$('#xarwb').addEventListener('click',()=>{arwMode=!arwMode;if(!arwMode)clrArw();drawArw();render();msg.textContent=arwMode?'Arraste de uma casa a outra para desenhar uma seta. Toque numa casa para marcar.':msg.textContent});
 const sty=()=>{$('#xpec').textContent='Peças: '+PSN[PST];$('#xtab').textContent='Tabuleiro: '+TBN[TAB]};sty();
 $('#xpec').addEventListener('click',()=>{const k=Object.keys(PSN);PST=k[(k.indexOf(PST)+1)%k.length];store.set('xadrezPecas',PST);sty();render()});
 $('#xtab').addEventListener('click',()=>{const k=Object.keys(TBN);TAB=k[(k.indexOf(TAB)+1)%k.length];store.set('xadrezTab',TAB);applyTab();sty()});
