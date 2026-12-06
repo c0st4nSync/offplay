@@ -251,6 +251,13 @@ body.nozoom #pwrap,body.nozoom #pcv{touch-action:none}
  .bins{gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}.bins button{min-height:46px;font-size:11px;border-radius:10px;padding:3px 2px}.bins button svg{width:22px;height:22px}.bins .tools button{min-height:34px}
  .rmiss{font-size:12px}.rq{margin-bottom:4px}
 }
+
+@media (max-width:640px){
+ #zact,#sv-act,#su-act{position:sticky;bottom:0;z-index:5;background:linear-gradient(transparent,var(--bg) 30%);padding:10px 0 calc(6px + env(safe-area-inset-bottom));margin-top:-4px}
+ #zact .pb,#sv-act .pb,#su-act .pb{min-height:40px;padding:0 14px}
+ .pz .msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .su-top{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:nowrap}
+}
 @media (max-width:640px) and (max-height:780px){.pz .stats{display:none}.pzs{aspect-ratio:1.7}}
 .rmiss li span{min-width:0}.rmiss li b{flex-shrink:0}.tk>div{min-width:0}
 .rmiss li.ok b{color:#2e8b3a}
@@ -485,8 +492,7 @@ body.nozoom #pwrap,body.nozoom #pcv{touch-action:none}
       <div class="stats"><div class="st"><b id="su-co">0</b><span>moedas</span></div><div class="st"><b id="su-dia">1 · 0/10</b><span>dia · pedidos</span></div><div class="st"><b id="su-st">–</b><span>média ★</span></div></div>
       <div class="zq" id="su-q"></div>
       <div class="tk"><svg id="su-face" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg><div><b id="su-who">Pedido</b><p id="su-ord"></p></div></div>
-      <div class="row"><button class="pb" id="su-menu">Cardápio</button><button class="pb" id="su-shop">Loja</button></div>
-      <div class="seg" id="su-mode" style="align-self:center"><button data-m="tudo">Rolos e temaki</button><button data-m="rolo">Só rolos</button><button data-m="temaki">Só temaki</button></div>
+      <div class="row su-top"><button class="pb" id="su-menu">Cardápio</button><button class="pb" id="su-shop">Loja</button><div class="seg" id="su-mode"><button data-m="tudo">Tudo</button><button data-m="rolo">Rolos</button><button data-m="temaki">Temaki</button></div></div>
       <div class="steps" id="su-steps"></div>
       <div class="pzs" id="su-sc"><svg id="su-svg" viewBox="-110 -110 220 220" style="width:84%"></svg><div class="oven" id="su-ov"></div></div>
       <div class="msg" id="su-hint" style="font-weight:400;font-size:13px;color:var(--mut)"></div>
@@ -1469,12 +1475,16 @@ const BIT={gpr:'<ellipse rx="2.1" ry="1.1" fill="#1f1d1d" stroke="#666" stroke-w
 const rollH=()=>{const t=rollOf(it.roll);return t==='frouxo'?30:t==='apertado'?20:25};
 let fx=[],fraf=0,flast=0,strm=null,fing=null;
 function fkick(){if(fraf)return;flast=performance.now();fraf=requestAnimationFrame(fstep)}
+let TD=[];
+function land(x,y){const rx=coneRx()*.88,cy=-33,ry=12;if(Math.abs(x)>=rx)return[x,y,false];const e=ry*Math.sqrt(1-(x/rx)**2),top=cy-e+1.5,bot=cy+e-1;if(y<top)return[x,top,true];if(y<=bot)return[x,y,true];return[x,y,false]}
 function fstep(t){const dt=Math.min(.04,(t-flast)/1000);flast=t;let busy=false;
  for(const tp of it.tops)for(const b of tp.bits)if(b.z>0||b.vz){b.vz-=520*dt;b.z+=b.vz*dt;busy=true;if(b.z<=0){b.z=0;if(Math.abs(b.vz)>60){b.vz=-b.vz*.3;b.dx+=b.sx*.25;b.dy+=b.sy*.25;clampBit(tp,b)}else b.vz=0}}
  if(painting&&strm&&fing){busy=true;const ax=(fing.x-strm.x)*260-strm.vx*22,ay=(fing.y-strm.y)*260-strm.vy*22;strm.vx+=ax*dt;strm.vy+=ay*dt;const x0=strm.x,y0=strm.y;strm.x+=strm.vx*dt;strm.y+=strm.vy*dt;
-  const sp=Math.hypot(strm.vx,strm.vy),w=Math.max(1.6,Math.min(5.5,5.5-sp/45)),T=it.ta,on=onFood(strm.x,strm.y);
-  if(T.segs.length<1500){T.segs.push([Math.round(x0*10)/10,Math.round(y0*10)/10,Math.round(strm.x*10)/10,Math.round(strm.y*10)/10,Math.round(w*10)/10,on?1:0,curMo]);T.ink+=w*Math.hypot(strm.x-x0,strm.y-y0)/40+w*dt*3}
+  const sp=Math.hypot(strm.vx,strm.vy),w=Math.max(1.6,Math.min(5.5,5.5-sp/45)),T=it.ta;let on,X1=strm.x,Y1=strm.y,X0=x0,Y0=y0;
+  if(it.tp==='temaki'){const L=land(strm.x,strm.y);X1=L[0];Y1=L[1];on=L[2];if(strm.ly==null){strm.lx=X1;strm.ly=Y1}X0=strm.lx;Y0=strm.ly;strm.lx=X1;strm.ly=Y1;if(on&&strm.y<Y1-5&&TD.length<60)TD.push({x:strm.x,y:strm.y,ty:Y1,vy:60,c:curMo})}else on=onFood(strm.x,strm.y);
+  if(T.segs.length<1500){T.segs.push([Math.round(X0*10)/10,Math.round(Y0*10)/10,Math.round(X1*10)/10,Math.round(Y1*10)/10,Math.round(w*10)/10,on?1:0,curMo]);T.ink+=w*Math.hypot(strm.x-x0,strm.y-y0)/40+w*dt*3}
   if(on)(T.bins[curMo]||(T.bins[curMo]=new Set())).add(binOf(strm.x));else T.spill++}
+ for(let k=TD.length-1;k>=0;k--){const q=TD[k];q.vy+=900*dt;q.y+=q.vy*dt;busy=true;if(q.y>=q.ty)TD.splice(k,1)}
  draw();if(busy)fraf=requestAnimationFrame(fstep);else{fraf=0;api.render()}}
 const RICE='<pattern id="surice" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#e9e1cf"/><g fill="#fffdf6" stroke="#cfc4aa" stroke-width=".45"><ellipse cx="2.6" cy="2.6" rx="2.5" ry="1.25" transform="rotate(25 2.6 2.6)"/><ellipse cx="8" cy="3.4" rx="2.5" ry="1.25" transform="rotate(-45 8 3.4)"/><ellipse cx="4.4" cy="7.6" rx="2.5" ry="1.25" transform="rotate(70 4.4 7.6)"/><ellipse cx="9" cy="9.2" rx="2.5" ry="1.25" transform="rotate(5 9 9.2)"/><ellipse cx="0" cy="10" rx="2.3" ry="1.2" transform="rotate(-20 0 10)"/></g></pattern>';
 function mkOrder(d,has){const md=store.get('sushiModo','tudo'),tp=md==='temaki'||(md==='tudo'&&Math.random()<.3)?'temaki':'rolo',avF=FI.filter(f=>has(f.lock)),avT=TO.filter(t=>has(t.lock)),rs=REC.filter(r=>(r.tp||'rolo')===tp&&(r.need||[]).every(has)),pcs=pk([6,8]);
@@ -1549,7 +1559,7 @@ function draw(){let h=`<rect x="-110" y="-110" width="220" height="220" fill="#5
   h+=`<defs>${RICE}<clipPath id="suroll"><rect x="-95" y="${-hh}" width="190" height="${2*hh}"/></clipPath></defs>`;
   const ids=[...new Set(it.fi.map(f=>f.t))];if(!it.cuts.length){h+=`<rect x="-95" y="${-hh+3}" width="190" height="${2*hh}" rx="${hh}" fill="#000" opacity=".2"/>`+(it.flip?`<rect x="-95" y="${-hh}" width="190" height="${2*hh}" rx="${hh*.6}" fill="url(#surice)" stroke="#cfc4aa"/>`:`<rect x="-95" y="${-hh}" width="190" height="${2*hh}" rx="${hh*.6}" fill="${sc}"/><path d="M-90 ${-hh*.55}H90" stroke="rgba(255,255,255,.12)" stroke-width="${hh*.25}" stroke-linecap="round"/>`)+sliceSvg(95-hh*.38,hh*.38,hh,sc,ids)}
   else xs.slice(1).forEach((x,i)=>{const a=xs[i],b=x,w=b-a;if(w<=0)return;h+=sliceSvg((a+b)/2,Math.max(5,w/2-1.5),hh+3,sc,ids)});}
-  const S=it.ta.segs;if(it.tp==='temaki'&&it.roll!=null)h+=S.filter((q,k)=>!q[5]&&k%3===0&&q[3]>-40&&Math.abs(q[2])<coneRx()).map(q=>`<line x1="${q[2]}" y1="${q[3]}" x2="${q[2]+(q[2]>0?-1:1)*2}" y2="${(q[3]+6+Math.abs(q[2]*7)%14).toFixed(1)}" stroke="${MOf(q[6]).c}" stroke-width="${(q[4]*.8).toFixed(1)}" stroke-linecap="round"/>`).join('');h+=S.map(q=>`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}" stroke="${MOf(q[6]).c}" stroke-opacity="${q[5]?1:.7}" stroke-width="${q[4]}" stroke-linecap="round"/>`).join('')+S.filter(q=>q[5]&&q[4]>2.4).map(q=>`<line x1="${q[0]-.6}" y1="${q[1]-.8}" x2="${q[2]-.6}" y2="${q[3]-.8}" stroke="${MOf(q[6]).hi}" stroke-opacity=".6" stroke-width="${q[4]*.3}" stroke-linecap="round"/>`).join('');
+  const S=it.ta.segs;if(it.tp==='temaki'&&it.roll!=null)h+=`<defs><clipPath id="suopen"><ellipse cx="0" cy="-33" rx="${coneRx()*.9}" ry="13.5"/></clipPath></defs>`;if(it.tp==='temaki'&&it.roll!=null)h+=S.filter((q,k)=>!q[5]&&k%3===0&&q[3]>-40&&Math.abs(q[2])<coneRx()).map(q=>`<line x1="${q[2]}" y1="${q[3]}" x2="${q[2]+(q[2]>0?-1:1)*2}" y2="${(q[3]+6+Math.abs(q[2]*7)%14).toFixed(1)}" stroke="${MOf(q[6]).c}" stroke-width="${(q[4]*.8).toFixed(1)}" stroke-linecap="round"/>`).join('');h+=(it.tp==='temaki'?'<g clip-path="url(#suopen)">':'<g>')+S.filter(q=>it.tp!=='temaki'||q[5]).map(q=>`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}" stroke="${MOf(q[6]).c}" stroke-opacity="${q[5]?1:.7}" stroke-width="${q[4]}" stroke-linecap="round"/>`).join('')+S.filter(q=>q[5]&&q[4]>2.4).map(q=>`<line x1="${q[0]-.6}" y1="${q[1]-.8}" x2="${q[2]-.6}" y2="${q[3]-.8}" stroke="${MOf(q[6]).hi}" stroke-opacity=".6" stroke-width="${q[4]*.3}" stroke-linecap="round"/>`).join('');h+='</g>'+TD.map(q=>`<ellipse cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" rx="1.8" ry="3" fill="${MOf(q.c).c}"/>`).join('');
   h+=it.tops.map(t=>t.bits.map(b=>{const X=t.x+b.dx,Y=t.y+b.dy,k=1+b.z/45;return (b.z>1?`<ellipse cx="${X}" cy="${Y+2}" rx="${2.5}" ry="1.2" fill="#000" opacity=".25"/>`:'')+`<g transform="translate(${X} ${Y-b.z*.6}) rotate(${b.r}) scale(${k})">${BIT[t.t]}</g>`}).join('')).join('');
   if(cutP)h+=`<line x1="${cutP}" y1="-40" x2="${cutP}" y2="40" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`}
  svgE.innerHTML=h}
@@ -1580,7 +1590,7 @@ svgE.addEventListener('pointerdown',e=>{if(api.result())return;const p=pt(e);
  if(step==='montar'&&sel&&sel!=='rice'&&it.tp==='temaki'){const dx=TA_B[0]-TA_A[0],dy=TA_B[1]-TA_A[1],L2=dx*dx+dy*dy,t=((p.x-TA_A[0])*dx+(p.y-TA_A[1])*dy)/L2,px=TA_A[0]+dx*t,py=TA_A[1]+dy*t,dist=Math.hypot(p.x-px,p.y-py);if(dist>20||t<-.1||t>1.1){api.hint('No temaki o recheio vai na diagonal, em cima do arroz.');beep(160,.08,'square',.04);return}const tt=Math.max(.06,Math.min(.94,t)),off=(R(9)-4);it.fi.push({t:sel,x:Math.round(TA_A[0]+dx*tt+off*.8),y:Math.round(TA_A[1]+dy*tt-off*.6),r:54+R(9)-4});beep(500+R(200),.04,'triangle',.07);draw();return}
  if(step==='montar'&&sel&&sel!=='rice'){if(Math.abs(p.x)>86||Math.abs(p.y)>54)return;if(Math.abs(p.y)>24){api.hint('O recheio vai na faixa do meio, em linha, senão o rolo não fecha.');beep(160,.08,'square',.04);return}it.fi.push({t:sel,x:Math.round(Math.max(-74,Math.min(74,p.x))),y:Math.round(Math.max(-9,Math.min(9,p.y*.5))),r:R(7)-3});beep(500+R(200),.04,'triangle',.07);draw();return}
  if(step==='finalizar'&&sel&&sel!=='ta'){const hh=rollH();if(!onFood(p.x,p.y,1.6))return api.hint(it.tp==='temaki'?'Solte a cobertura na boca do temaki.':'Solte a cobertura em cima do rolo.');if(it.tops.length>=12)return;const g=()=>(Math.random()+Math.random()+Math.random()-1.5)*2,bits=[];for(let i=0,n=6+R(4);i<n;i++){const sx=g()*7,sy=g()*5;bits.push({dx:sx,dy:sy,sx,sy,z:26+R(16),vz:-R(30),r:R(360)})}const tp={t:sel,x:Math.round(p.x),y:Math.round(it.tp==='temaki'?Math.max(-44,Math.min(-24,p.y)):Math.max(-hh+6,Math.min(hh-6,p.y))),bits};tp.bits.forEach(q=>clampBit(tp,q));it.tops.push(tp);beep(560+R(200),.04,'triangle',.07);fkick();return}
- if(step==='finalizar'&&sel==='ta'){e.preventDefault();painting=true;try{svgE.setPointerCapture(e.pointerId)}catch(x){}fing={x:p.x,y:p.y};strm={x:p.x,y:p.y,vx:0,vy:0};fkick();return}
+ if(step==='finalizar'&&sel==='ta'){e.preventDefault();painting=true;try{svgE.setPointerCapture(e.pointerId)}catch(x){}fing={x:p.x,y:p.y};strm={x:p.x,y:p.y,vx:0,vy:0,lx:null,ly:null};fkick();return}
  const L=lay();if(!L)return;e.preventDefault();painting=true;try{svgE.setPointerCapture(e.pointerId)}catch(x){}L.dab(p.x,p.y);draw()});
 svgE.addEventListener('pointermove',e=>{const p=pt(e);if(cutS){cutP=Math.abs(p.y-cutS.y)>14?Math.round((p.x+cutS.x)/2):null;draw();return}if(!painting)return;if(strm){fing={x:p.x,y:p.y};return}const L=lay(),l=L.D[L.D.length-1];if(l){const d=Math.hypot(p.x-l[0],p.y-l[1]),n=Math.min(8,Math.floor(d/5));for(let i=1;i<=n;i++)L.dab(l[0]+(p.x-l[0])*i/n,l[1]+(p.y-l[1])*i/n)}else L.dab(p.x,p.y);draw()});
 ['pointerup','pointercancel'].forEach(n=>svgE.addEventListener(n,e=>{if(cutS){const p=n==='pointerup'?pt(e):null;const ok=p&&Math.abs(p.y-cutS.y)>=45&&Math.min(p.y,cutS.y)<-5&&Math.max(p.y,cutS.y)>5,x=p?Math.round((p.x+cutS.x)/2):0;cutS=null;cutP=null;if(ok&&Math.abs(x)<92&&it.cuts.length<11){it.cuts.push(x);beep(300,.1,'sawtooth',.05);render()}else draw();return}if(painting){painting=false;if(strm){strm=null;fing=null;return}render()}}));
