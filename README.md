@@ -1,6 +1,6 @@
 # OffPlay
 
-Treze jogos num app só, que funciona **sem internet** depois da primeira visita e pode ser instalado na tela inicial do celular.
+Quinze jogos num app só, que funciona **sem internet** depois da primeira visita e pode ser instalado na tela inicial do celular.
 
 | Jogo | Como funciona |
 |---|---|
@@ -15,7 +15,9 @@ Treze jogos num app só, que funciona **sem internet** depois da primeira visita
 | **Palpite** | Descubra a palavra de 5 letras em 6 tentativas, com acentos automáticos e estatísticas. |
 | **Jogo da Velha** | Contra o celular (fácil ou impossível) ou 2 jogadores. |
 | **Ligue 4** | Contra o celular em três níveis ou 2 jogadores. |
-| **Pizzaria** | Fila de até 3 clientes com paciência, dias de 10 pedidos com resumo, molho e queijo espalhados com o dedo, sabores da casa, pedidos desenhados, borda recheada, pizzas doces e loja com melhorias. |
+| **Pizzaria** | Fila de até 3 clientes com paciência, dias de 10 pedidos com resumo, molho e queijo espalhados com o dedo, sabores da casa, pedidos desenhados, meio a meio, cortador que você arrasta, borda recheada, pizzas doces e loja com melhorias. |
+| **Sorveteria** | Milkshakes com fila de clientes: copo, sabores, misturas, liquidificador no ponto, chantilly, calda com o dedo e coberturas. Loja e receitas da casa. |
+| **Sushi Bar** | Folha, arroz espalhado com o dedo, recheios, enrolar no ponto, cortar com a faca, gergelim e molho tarê. Loja e receitas da casa. |
 | **Truco Mineiro** | Marcador de pontos até 12: mão 2, truco 4, seis 6, nove 10, doze 12, aviso de mão de dez e mão de ferro, desfazer, partidas vencidas e tela sempre acesa. |
 
 Recordes e partidas em andamento ficam salvos no próprio aparelho (`localStorage`). Não há anúncios, contas nem rastreamento.
