@@ -1,26 +1,43 @@
 # OffPlay
 
-Quinze jogos num app só, que funciona **sem internet** depois da primeira visita e pode ser instalado na tela inicial do celular.
+30 jogos num app só, que funciona **sem internet** depois da primeira visita e pode ser instalado na tela inicial do celular. Sem anúncios, sem contas e sem marcas.
+
+### Jogos
 
 | Jogo | Como funciona |
 |---|---|
-| **Teclas Pretas** | Toque só nas teclas pretas, de baixo para cima. Modo clássico (50 teclas contra o relógio) e modo arcade (vai acelerando), com 4, 5 ou 6 colunas e recordes separados. |
-| **Xadrez** | Peças em pixel no estilo tapeçaria, com visão em perspectiva opcional. Contra o celular (fácil, médio ou difícil) ou com um amigo no mesmo aparelho. Roque, en passant e promoção. |
+| **Teclas Pretas** | Toque só nas teclas pretas, de baixo para cima. 16 músicas de domínio público e três modos: Clássico (contra o relógio), Arcade (vai acelerando) e Infinito (3 vidas). 4, 5 ou 6 colunas e botão de tela cheia. |
+| **Xadrez** | Contra o celular (fácil, médio ou difícil) ou com um amigo no mesmo aparelho. Peças deslizam pelo tabuleiro; cinco estilos de peças, oito tabuleiros, perspectiva opcional, setas e marcas, pré-jogadas contra o bot. Roque, en passant e promoção. |
+| **Damas** | Regras brasileiras: captura obrigatória, lei da maioria e dama voadora. Contra o celular em três níveis ou com um amigo. Usa os mesmos estilos de peças e tabuleiros do Xadrez. |
 | **Deslize** | Quebra-cabeça de números em 3×3, 4×4 ou 5×5. |
-| **Campo Minado** | Fácil, médio e difícil. Segure uma casa (ou use o botão direito) para pôr bandeira. |
-| **Dobra** | Junte números iguais até chegar a 2048. Deslize o dedo ou use as setas. |
+| **Campo Minado** | Fácil, médio e difícil. Segure uma casa para pôr bandeira. |
+| **Dobra** | Junte números iguais até chegar a 2048; os blocos deslizam e se fundem. |
 | **Sudoku** | Três níveis, com notas, dicas e contagem de erros. |
-| **Cobrinha** | Coma as frutas e cresça; três velocidades, setas, deslize ou botões. |
-| **Paciência** | Klondike virando 1 ou 3 cartas; toque na carta e ela vai para o melhor lugar, com desfazer e completar automático. |
-| **Palpite** | Descubra a palavra de 5 letras em 6 tentativas, com acentos automáticos e estatísticas. |
-| **Jogo da Velha** | Contra o celular (fácil ou impossível) ou 2 jogadores. |
+| **Cobrinha** | Cobra desenhada com corpo arredondado, olhos e língua, andando de forma suave. Três velocidades. |
+| **Paciência** | Klondike virando 1 ou 3 cartas, com desfazer e completar automático. |
+| **Palpite** | Descubra palavras de 5 letras. Modos **Solo** (1 palavra, 6 tentativas), **Dueto** (2 palavras, 7 tentativas) e **Quarteto** (4 palavras, 9 tentativas), com teclado colorido por palavra. |
+| **Jogo da Velha** | Contra o celular ou 2 jogadores. |
 | **Ligue 4** | Contra o celular em três níveis ou 2 jogadores. |
-| **Pizzaria** | Fila de até 3 clientes com paciência, dias de 10 pedidos com resumo, molho e queijo espalhados com o dedo, sabores da casa, pedidos desenhados, meio a meio, cortador que você arrasta, borda recheada, pizzas doces e loja com melhorias. |
-| **Sorveteria** | Milkshakes com fila de clientes: copo, sabores, misturas, liquidificador no ponto, chantilly, calda com o dedo e coberturas. Loja e receitas da casa. |
-| **Sushi Bar** | Folha, arroz espalhado com o dedo, recheios, enrolar no ponto, cortar com a faca, gergelim e molho tarê. Loja e receitas da casa. |
-| **Truco Mineiro** | Marcador de pontos até 12: mão 2, truco 4, seis 6, nove 10, doze 12, aviso de mão de dez e mão de ferro, desfazer, partidas vencidas e tela sempre acesa. |
+| **Última Carta** | Jogo de cartas coloridas para 2 a 4 jogadores: combine cor ou número, use Pula, Inverte, +2, Coringa e Coringa +4, e grite "Última!" antes de ficar com uma carta. Cada lugar pode ser uma pessoa (o aparelho passa de mão em mão e as cartas ficam escondidas) ou o celular. |
+| **Truco Mineiro** | Marcador de pontos até 12: mão 2, truco 4, seis 6, nove 10, doze 12, mão de dez e mão de ferro, desfazer e tela sempre acesa. |
 
-Recordes e partidas em andamento ficam salvos no próprio aparelho (`localStorage`). Não há anúncios, contas nem rastreamento.
+### Restaurantes
+
+Sete restaurantes com fila de clientes, dias de 10 pedidos, loja com 30 itens cada, decorações e moedas próprias. O tracejado mostra o lugar ideal de cada ingrediente, mas você põe onde quiser.
+
+| Restaurante | Como funciona |
+|---|---|
+| **Pizzaria** | Molho e queijo espalhados com o dedo, sabores da casa, pedidos desenhados, meio a meio, borda recheada e pizzas doces. Forno com ponteiro; dá para voltar ao forno e assar mais. Cortador que você arrasta. |
+| **Sorveteria** | Milkshakes: copo, sabores, misturas, liquidificador no ponto, chantilly, calda que escorre e coberturas que caem. |
+| **Sushi Bar** | Rolo ou temaki: arroz com o dedo, recheios, enrolar no ponto, cortar, gergelim e tarê. |
+| **Hamburgueria** | Pão, chapa no ponto, camadas que caem onde você solta e molho. |
+| **Panquecaria** | Massa, frigideira no ponto, manteiga e chantilly passados com o dedo (o chantilly sai em ondas fofas, como de bico de confeiteiro), coberturas e calda. |
+| **Cupcakeria** | Forminha, massa, forno, cobertura em andares, confeitos que caem e calda que escorre. |
+| **Taqueria** | Tortilha, grelha no ponto, recheios, molho; o taco é servido fechado. |
+
+Conquistas (botão no menu) dão moedas ao restaurante correspondente. Ajustes de som, vibração e modo escuro total.
+
+Recordes e partidas em andamento ficam salvos no próprio aparelho (`localStorage`), com cópia automática ao sair (até 5 cópias) e botão de restaurar. Não há anúncios, contas nem rastreamento.
 
 **Backup:** no fim do menu, "Salvar backup" gera um arquivo `.json` com recordes e partidas (no iPhone, escolha *Salvar em Arquivos → iCloud Drive*). "Restaurar backup" lê esse arquivo e, depois de confirmar, substitui os dados do aparelho. "Copiar código" e "Colar código" fazem o mesmo pelo texto, para guardar numa nota.
 

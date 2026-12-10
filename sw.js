@@ -1,6 +1,6 @@
 // OffPlay: guarda o app no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo para os celulares baixarem a nova.
-const VERSAO = 'offplay-v41';
+const VERSAO = 'offplay-v70';
 const ARQUIVOS = [
   './',
   'index.html',
